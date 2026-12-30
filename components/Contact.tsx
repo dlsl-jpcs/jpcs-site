@@ -206,7 +206,7 @@ const Contact = () => {
             <div className="absolute -top-24 -right-24 w-64 h-64 bg-neon/10 rounded-full blur-[80px] pointer-events-none" />
 
             <div className="mb-6 min-[401px]:mb-8 relative z-10">
-              <h3 className="text-2xl min-[401px]:text-3xl font-extrabold text-white tracking-tight">
+              <h3 className="text-step-2 font-extrabold text-white tracking-tight">
                 Send a Message
               </h3>
               <p className="text-white/50 text-xs min-[401px]:text-sm md:text-base mt-2 font-medium">

@@ -89,7 +89,8 @@ body::-webkit-scrollbar {
   --color-dark-green: var(--navy);
 
   --font-sans: var(--font-plus-jakarta), sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-heading: var(--font-space-mono), ui-monospace, monospace;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 8px);
   --radius-md: calc(var(--radius) - 4px);
@@ -259,4 +260,18 @@ textarea {
 /* Video speed extensions overlay their own skip and reset buttons on every video; keep them off this site. */
 .vsc-controller {
   display: none !important;
+}
+
+/* Phone menu logo over the white scrolled bar; the open menu keeps its own colours. */
+[data-scrolled="true"] .staggered-menu-wrapper:not([data-open]) .sm-logo p {
+  color: var(--navy);
+}
+
+/* Headings use Space Mono, bold. Unlayered to beat font utilities; monospace runs wide, so tighten it. */
+h1:not(.font-mono),
+h2:not(.font-mono),
+h3:not(.font-mono) {
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }

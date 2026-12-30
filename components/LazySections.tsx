@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import About from "@/components/about/About";
+import ProgramsUnder from "@/components/about/ProgramsUnder";
 
 export default function LazySections() {
   const [isVisible, setIsVisible] = useState(false);
@@ -44,6 +45,13 @@ export default function LazySections() {
     return () => observer.disconnect();
   }, []);
 
+  // A nav link to a section that isn't mounted yet asks for it here.
+  useEffect(() => {
+    const load = () => setIsVisible(true);
+    window.addEventListener("load-sections", load);
+    return () => window.removeEventListener("load-sections", load);
+  }, []);
+
   // After lazy sections mount, scroll to the intended target and clear the flag.
   useEffect(() => {
     if (!isVisible) return;
@@ -59,7 +67,12 @@ export default function LazySections() {
   return (
     <>
       <div ref={sentinelRef} className="h-px w-full" aria-hidden="true" />
-      {isVisible && <About />}
+      {isVisible && (
+        <>
+          <About />
+          <ProgramsUnder />
+        </>
+      )}
     </>
   );
 }

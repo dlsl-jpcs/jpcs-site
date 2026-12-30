@@ -3,8 +3,8 @@
 // toggle once gallery ready
 
 import React, { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { ADMIN_LOGIN_PATH } from "@/lib/adminPath";
@@ -17,8 +17,9 @@ const StaggeredMenu = dynamic(
 const NAV_ITEMS = [
   { name: "Home", link: "#home" },
   { name: "About", link: "#about" },
+  { name: "Programs", link: "#programs" },
   { name: "Projects", link: "#projects" },
-  //{ name: "Gallery", link: "#gallery" },
+  { name: "Gallery", link: "#gallery" },
   { name: "Officers", link: "#officers" },
 ];
 
@@ -31,13 +32,10 @@ const SOCIAL_ITEMS = [
 const SPY_TARGETS = [...NAV_ITEMS.map((item) => item.link), "#contact"];
 
 const Navbar = () => {
-  const [showNavbar, setShowNavbar] = useState(true);
-  const [navTheme, setNavTheme] = useState<"dark" | "light">("dark");
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  // Past the first few pixels the bar turns from see-through to solid white.
+  const [scrolled, setScrolled] = useState(false);
   const [activeLink, setActiveLink] = useState("#home");
-  const lastScrollYRef = useRef(0);
   const tickingRef = useRef(false);
-  const showNavbarRef = useRef(true);
   const clickCountRef = useRef(0);
   const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const pathname = usePathname();
@@ -46,9 +44,6 @@ const Navbar = () => {
 
   const navItems = NAV_ITEMS;
   const socialItems = SOCIAL_ITEMS;
-  const activeIndex = navItems.findIndex((item) => item.link === activeLink);
-  const pillIndex = hoveredIndex ?? (activeIndex >= 0 ? activeIndex : null);
-
   const scrollToSection = (sectionId: string) => {
     if (!sectionId.startsWith("#")) return;
     if (pathname !== "/") {
@@ -58,34 +53,15 @@ const Navbar = () => {
     const element = document.querySelector(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      sessionStorage.setItem("scrollTo", sectionId);
+      window.dispatchEvent(new Event("load-sections"));
     }
   };
 
   useEffect(() => {
-    const updateNavbarVisibility = () => {
-      const currentScrollY = window.scrollY;
-      const lastScrollY = lastScrollYRef.current;
-      const delta = currentScrollY - lastScrollY;
-
-      let nextShowNavbar = showNavbarRef.current;
-
-      // Keep navbar visible near the top for predictable navigation.
-      if (currentScrollY <= 24) {
-        nextShowNavbar = true;
-      } else if (delta > 6 && currentScrollY > 120) {
-        // Hide while scrolling down.
-        nextShowNavbar = false;
-      } else if (delta < -6) {
-        // Reveal quickly while scrolling up.
-        nextShowNavbar = true;
-      }
-
-      setShowNavbar((prev) => {
-        if (prev === nextShowNavbar) return prev;
-        showNavbarRef.current = nextShowNavbar;
-        return nextShowNavbar;
-      });
-      lastScrollYRef.current = currentScrollY;
+    const updateNavbar = () => {
+      setScrolled(window.scrollY > 24);
 
       // Active section: the last one whose top has passed 35% of the viewport. Only the home
       // page has these sections; elsewhere nothing in the pill is highlighted.
@@ -105,7 +81,7 @@ const Navbar = () => {
     const onScroll = () => {
       if (tickingRef.current) return;
       tickingRef.current = true;
-      window.requestAnimationFrame(updateNavbarVisibility);
+      window.requestAnimationFrame(updateNavbar);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -116,79 +92,47 @@ const Navbar = () => {
     };
   }, [isHome]);
 
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll("section"));
-    if (!sections.length) return;
+  const linkClass = (active: boolean) =>
+    `relative py-2 text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:transition-transform hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 ${
+      scrolled
+        ? "text-navy after:bg-navy focus-visible:outline-navy"
+        : "text-white after:bg-neon focus-visible:outline-neon"
+    } ${active ? "after:scale-x-100" : ""}`;
 
-    const visibleSections = new Map<Element, IntersectionObserverEntry>();
-
-    const getThemeFromSection = (sec: Element) => {
-      const className = sec.className;
-      if (typeof className === "string") {
-        if (
-          className.includes("bg-white") ||
-          className.includes("bg-off-white") ||
-          className.includes("bg-[#F4F4F5]")
-        ) {
-          return "light" as const;
-        }
-      }
-      return "dark" as const;
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visibleSections.set(entry.target, entry);
-          } else {
-            visibleSections.delete(entry.target);
-          }
-        }
-
-        let activeEntry: IntersectionObserverEntry | null = null;
-        for (const entry of visibleSections.values()) {
-          if (
-            !activeEntry ||
-            entry.intersectionRatio > activeEntry.intersectionRatio
-          ) {
-            activeEntry = entry;
-          }
-        }
-
-        const nextTheme = activeEntry
-          ? getThemeFromSection(activeEntry.target)
-          : "dark";
-
-        setNavTheme((prev) => (prev === nextTheme ? prev : nextTheme));
-      },
-      {
-        root: null,
-        threshold: [0.15, 0.3, 0.6],
-        rootMargin: "-80px 0px -60% 0px",
-      },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+  const sectionLink = ({ name, link }: (typeof NAV_ITEMS)[number]) => (
+    <a
+      key={name}
+      href={link}
+      aria-current={activeLink === link ? "location" : undefined}
+      onClick={(e) => {
+        e.preventDefault();
+        scrollToSection(link);
+      }}
+      className={linkClass(activeLink === link)}
+    >
+      {name}
+    </a>
+  );
 
   return (
     <>
-      <div
-        className={`fixed top-8 left-0 w-full z-50 hidden lg:flex justify-center items-center px-12 bg-transparent pointer-events-none transition-transform duration-500 ease-in-out ${
-          showNavbar ? "translate-y-0 opacity-100" : "-translate-y-12 opacity-0"
+      <header
+        className={`fixed top-0 left-0 z-40 hidden w-full px-6 transition-[background-color,box-shadow] duration-300 xl:block 2xl:px-12 ${
+          scrolled
+            ? "bg-white/95 shadow-[0_10px_30px_-15px_rgba(11,19,43,0.35)] backdrop-blur-md"
+            : "bg-gradient-to-b from-black/60 to-transparent"
         }`}
-        style={{
-          transitionDuration: "650ms",
-          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-        }}
       >
-        <div className="flex items-center justify-between w-full max-w-7xl">
+        {/* Equal side columns keep the logo in the true centre. */}
+        <div className="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-6">
+          <nav aria-label="Sections" className="flex items-center gap-5 2xl:gap-7">
+            {navItems.filter((item) => item.link !== "#officers").map(sectionLink)}
+          </nav>
+
           <button
             type="button"
             aria-label="JPCS, back to top"
-            className="flex gap-3 items-center pointer-events-auto cursor-pointer group rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon"
+            className="flex gap-2.5 items-center cursor-pointer group rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon"
             onClick={() => {
               // A single click scrolls home; three quick clicks open the admin sign-in.
               clickCountRef.current += 1;
@@ -208,94 +152,57 @@ const Navbar = () => {
               }, 450);
             }}
           >
-            <div className="relative bg-white rounded-full w-14 h-14 shadow-[0_0_20px_rgba(255,255,255,0.1)] flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+            <div className="relative bg-white rounded-full w-9 h-9 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
               <Image
                 src="/jpcslogo.png"
                 alt="JPCS Logo"
-                width={56}
-                height={56}
+                width={36}
+                height={36}
                 className="rounded-full object-cover p-0.3"
-                sizes="56px"
+                sizes="36px"
                 quality={70}
               />
             </div>
             <p
-              className={`font-extrabold text-2xl tracking-tight transition-colors duration-500 ${
-                navTheme === "light" ? "text-navy" : "text-white"
+              className={`font-extrabold text-xl tracking-tight transition-colors duration-500 ${
+                scrolled ? "text-navy" : "text-white"
               }`}
             >
               JPCS<span className="text-neon">.</span>
             </p>
           </button>
 
-          <div
-            onMouseLeave={() => setHoveredIndex(null)}
-            className={`flex items-center justify-center p-2 rounded-full border backdrop-blur-2xl font-bold pointer-events-auto transition-all duration-500 ${
-              navTheme === "light"
-                ? "bg-white/40 border-navy/10 shadow-[0_20px_40px_-15px_rgba(11,19,43,0.15)]"
-                : "bg-charcoal-light/40 border-white/10 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)]"
-            }`}
-          >
-            {navItems.map((item, idx) => (
-              <a
-                key={item.name}
-                href={item.link}
-                onMouseEnter={() => setHoveredIndex(idx)}
-                aria-current={activeIndex === idx ? "location" : undefined}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(item.link);
-                }}
-                className={`relative px-7 py-1 rounded-full transition-colors duration-300 text-base focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                  navTheme === "light"
-                    ? `focus-visible:outline-navy ${pillIndex === idx ? "text-navy" : "text-navy/60"}`
-                    : `focus-visible:outline-neon ${pillIndex === idx ? "text-neon" : "text-white/70"}`
-                }`}
-              >
-                {pillIndex === idx && (
-                  <motion.div
-                    layoutId="nav-pill-background"
-                    className={`absolute inset-0 rounded-full ${
-                      navTheme === "light" ? "bg-navy/5" : "bg-white/10"
-                    }`}
-                    transition={{
-                      type: "spring",
-                      stiffness: 400,
-                      damping: 30,
-                    }}
-                  />
-                )}
-                <span className="relative z-10">{item.name}</span>
-              </a>
-            ))}
-          </div>
-
-          <div className="pointer-events-auto">
+          <div className="flex items-center justify-end gap-6">
+            {navItems.filter((item) => item.link === "#officers").map(sectionLink)}
+            <Link href="/calendar" className={linkClass(pathname === "/calendar")}>
+              Calendar
+            </Link>
             <button
               type="button"
               onClick={() => scrollToSection("#contact")}
-              className={`px-9 py-3 rounded-full font-extrabold text-base tracking-wide transition-all duration-500 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon ${
-                navTheme === "light"
-                  ? "bg-navy text-white hover:bg-navy-light shadow-[0_15px_30px_-10px_rgba(11,19,43,0.4)]"
-                  : "bg-neon text-navy hover:bg-neon-hover shadow-[0_15px_30px_-10px_rgba(196,255,71,0.3)]"
+              className={`border px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                scrolled
+                  ? "border-navy bg-navy text-white hover:bg-navy-light focus-visible:outline-navy"
+                  : "border-white text-white hover:bg-white hover:text-navy focus-visible:outline-neon"
               }`}
             >
               Contact Us
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Mobile Menu */}
       <div
-        className={`fixed top-0 left-0 w-full z-50 lg:hidden transition-transform duration-500 ease-in-out ${
-          showNavbar ? "translate-y-0" : "-translate-y-16"
-        }`}
-        style={{
-          transitionDuration: "500ms",
-          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-        }}
+        className="fixed top-0 left-0 z-50 w-full xl:hidden"
+        data-scrolled={scrolled}
       >
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 h-14 bg-white/95 shadow-[0_10px_30px_-15px_rgba(11,19,43,0.35)] transition-opacity duration-300 ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
         <StaggeredMenu
           position="right"
           colors={["#0B132B", "#111111", "#1A1A1A"]}
@@ -311,7 +218,7 @@ const Navbar = () => {
           displaySocials={true}
           displayItemNumbering={true}
           logoUrl="/jpcslogo.png"
-          menuButtonColor={navTheme === "light" ? "#0B132B" : "#C4FF47"}
+          menuButtonColor={scrolled ? "#0B132B" : "#C4FF47"}
           openMenuButtonColor="#0B132B"
           accentColor="#C4FF47"
           isFixed={true}

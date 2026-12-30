@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import PixelTrail from "@/components/reactbits/PixelTrail";
-import ProgramsUnder from "./ProgramsUnder";
 import Main from "./Main";
 import MissionVision from "./MissionVision";
 
@@ -27,7 +26,6 @@ const About = () => {
         <Main />
         <MissionVision />
       </div>
-      <ProgramsUnder />
     </div>
   );
 };
