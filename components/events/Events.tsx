@@ -39,7 +39,7 @@ export default function Events({ events, isMobile, loading = false }: EventsProp
         </div>
       ) : events.length === 0 ? (
         <div className="mx-2 min-[401px]:mx-3 rounded-[1.5rem] border border-dashed border-white/15 px-5 py-8 md:max-w-[22rem]">
-          <p className="font-bold text-white">Nothing scheduled yet</p>
+          <p className="font-bold text-white">Stay tuned</p>
           <p className="mt-1 text-sm leading-relaxed text-white/60">
             New events are announced on our{" "}
             <a
@@ -71,7 +71,7 @@ export default function Events({ events, isMobile, loading = false }: EventsProp
           />
         </svg>
         View calendar of activities
-        <span aria-hidden="true" className="font-mono text-neon transition-transform group-hover:translate-x-0.5">
+        <span aria-hidden="true" className="text-neon transition-transform group-hover:translate-x-0.5">
           →
         </span>
       </Link>

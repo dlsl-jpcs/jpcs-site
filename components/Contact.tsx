@@ -2,9 +2,7 @@
 import { motion } from "framer-motion";
 import { FormEvent, useState } from "react";
 import { CONTACT_INFO } from "@/data/about";
-import CircuitTraces from "./tech/CircuitTraces";
 import ScrambleText from "./tech/ScrambleText";
-import SectionTag from "./tech/SectionTag";
 
 const ADDRESS = CONTACT_INFO.address;
 const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -99,11 +97,10 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative py-20 min-[401px]:py-28 md:py-32 px-4 min-[401px]:px-6 md:px-16 overflow-hidden bg-white z-30 rounded-t-[3rem] -mt-10 shadow-[0_-20px_50px_rgba(0,0,0,0.05)]"
+      className="relative py-14 min-[401px]:py-16 md:py-20 px-4 min-[401px]:px-6 md:px-16 overflow-hidden bg-white z-30 rounded-t-[3rem] -mt-10 shadow-[0_-20px_50px_rgba(0,0,0,0.05)]"
     >
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
       {/* Bottom corners, above the 40px the footer's rounded top overlaps; phones stack too tightly. */}
-      <CircuitTraces tone="light" corners={["bl", "br"]} className="hidden lg:block" />
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 min-[401px]:gap-14 lg:gap-20 items-center">
           <motion.div
@@ -112,18 +109,16 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <SectionTag label="// 06 — contact" />
-            <h2 className="text-5xl min-[401px]:text-5xl md:text-6xl lg:text-[4.5rem] font-extrabold text-navy tracking-tight leading-[1.05] mb-4 min-[401px]:mb-6">
+            <h2 className="text-step-4 font-extrabold text-navy tracking-tight leading-[1.05] mb-4 min-[401px]:mb-6">
               Let&apos;s build <br />
               something <br />
-              <span className="inline-block bg-charcoal text-neon px-4 min-[401px]:px-5 py-1.5 min-[401px]:py-2 mt-2 min-[401px]:mt-3 rounded-full transform -rotate-2 shadow-2xl text-2xl min-[401px]:text-4xl md:text-7xl">
+              <span className="inline-block bg-charcoal text-neon px-4 min-[401px]:px-5 py-1.5 min-[401px]:py-2 mt-2 min-[401px]:mt-3 rounded-full transform -rotate-2 shadow-2xl">
                 <ScrambleText text="extraordinary." />
               </span>
             </h2>
 
             <p className="text-charcoal/60 text-base min-[401px]:text-lg md:text-xl font-medium max-w-md mb-8 min-[401px]:mb-12 leading-relaxed">
-              Whether you have a partnership proposal, an event inquiry, or just
-              want to say hi, our inbox is always open.
+              Got a partnership in mind, a question about an event, or just want to say hi? Send it our way. We'd love to hear from you.
             </p>
 
             <div className="flex flex-col gap-5 min-[401px]:gap-6">
@@ -148,7 +143,7 @@ const Contact = () => {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-[13px] font-bold text-navy/50 mb-1">
+                  <p className="text-xs font-bold text-navy/50 mb-1">
                     Email us
                   </p>
                   <p className="text-navy font-bold text-base min-[401px]:text-lg tracking-tight underline decoration-navy/20 decoration-2 underline-offset-4 group-hover:decoration-neon transition-colors duration-300">
@@ -186,7 +181,7 @@ const Contact = () => {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-[13px] font-bold text-navy/50 mb-1">
+                  <p className="text-xs font-bold text-navy/50 mb-1">
                     Find us at
                   </p>
                   <p className="text-navy font-bold text-base min-[401px]:text-lg tracking-tight underline decoration-navy/20 decoration-2 underline-offset-4 group-hover:decoration-neon transition-colors duration-300">
@@ -210,7 +205,7 @@ const Contact = () => {
             <div className="absolute -top-24 -right-24 w-64 h-64 bg-neon/10 rounded-full blur-[80px] pointer-events-none" />
 
             <div className="mb-6 min-[401px]:mb-8 relative z-10">
-              <h3 className="text-2xl min-[401px]:text-3xl font-extrabold text-white tracking-tight">
+              <h3 className="text-step-2 font-extrabold text-white tracking-tight">
                 Send a Message
               </h3>
               <p className="text-white/50 text-xs min-[401px]:text-sm md:text-base mt-2 font-medium">
@@ -237,7 +232,7 @@ const Contact = () => {
               />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 min-[401px]:gap-5">
                 <div className="space-y-2">
-                  <label htmlFor="contact-name" className="block text-[13px] font-bold text-white/70 ml-1">
+                  <label htmlFor="contact-name" className="block text-xs font-bold text-white/70 ml-1">
                     Full name
                   </label>
                   <input
@@ -255,7 +250,7 @@ const Contact = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="contact-email" className="block text-[13px] font-bold text-white/70 ml-1">
+                  <label htmlFor="contact-email" className="block text-xs font-bold text-white/70 ml-1">
                     Email
                   </label>
                   <input
@@ -275,7 +270,7 @@ const Contact = () => {
               </div>
 
               <div className="space-y-2 mt-2">
-                <label htmlFor="contact-subject" className="block text-[13px] font-bold text-white/70 ml-1">
+                <label htmlFor="contact-subject" className="block text-xs font-bold text-white/70 ml-1">
                   Subject
                 </label>
                 <input
@@ -293,7 +288,7 @@ const Contact = () => {
               </div>
 
               <div className="space-y-2 mt-2">
-                <label htmlFor="contact-message" className="block text-[13px] font-bold text-white/70 ml-1">
+                <label htmlFor="contact-message" className="block text-xs font-bold text-white/70 ml-1">
                   Message
                 </label>
                 <textarea

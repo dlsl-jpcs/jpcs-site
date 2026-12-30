@@ -20,7 +20,7 @@ import { useModalA11y } from "@/lib/useModalA11y";
 export const panelClass = "rounded-panel border border-zinc-200 bg-white";
 
 export const inputClass =
-  "block w-full h-10 rounded-control border border-zinc-300 bg-white px-3 text-[15px] text-navy placeholder:text-zinc-400 transition-colors hover:border-zinc-400 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15 disabled:bg-zinc-50 disabled:text-zinc-500";
+  "block w-full h-10 rounded-control border border-zinc-300 bg-white px-3 text-base text-navy placeholder:text-zinc-400 transition-colors hover:border-zinc-400 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15 disabled:bg-zinc-50 disabled:text-zinc-500";
 
 export const selectClass = `${inputClass} pr-8`;
 
@@ -141,7 +141,7 @@ export function Field({
         {optional && <span className="ml-1.5 font-normal text-zinc-500">Optional</span>}
       </label>
       {children}
-      {hint && <p className="mt-1.5 text-[13px] leading-snug text-zinc-500">{hint}</p>}
+      {hint && <p className="mt-1.5 text-xs leading-snug text-zinc-500">{hint}</p>}
     </div>
   );
 }
@@ -150,7 +150,7 @@ export function Field({
 export function FormSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset className="border-t border-zinc-200 pt-5 first:border-t-0 first:pt-0">
-      <legend className="float-left mb-4 w-full text-[13px] font-bold text-zinc-500">{title}</legend>
+      <legend className="float-left mb-4 w-full text-xs font-bold text-zinc-500">{title}</legend>
       <div className="clear-left grid grid-cols-1 gap-4 sm:grid-cols-2">{children}</div>
     </fieldset>
   );
@@ -173,7 +173,7 @@ export function PageHeader({
         <h1 className="text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">
           {title}
         </h1>
-        {description && <p className="mt-1.5 max-w-prose text-[15px] text-zinc-500">{description}</p>}
+        {description && <p className="mt-1.5 max-w-prose text-base text-zinc-500">{description}</p>}
       </div>
       {action}
     </div>
@@ -433,7 +433,7 @@ export function AdminProviders({ children }: { children: ReactNode }) {
             </>
           }
         >
-          <div className="text-[15px] leading-relaxed text-zinc-600">{confirmState?.message}</div>
+          <div className="text-base leading-relaxed text-zinc-600">{confirmState?.message}</div>
         </Modal>
 
         <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[110] flex flex-col items-center gap-2 p-4 sm:items-end sm:p-6">

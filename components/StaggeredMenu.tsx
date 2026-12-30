@@ -516,11 +516,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
         {/* Header */}
         <header
-          className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between p-[2em] bg-transparent pointer-events-none z-20"
+          className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-end px-[1em] py-[0.75em] bg-transparent pointer-events-none z-20"
           aria-label="Main navigation header"
         >
           <div
-            className="sm-logo flex items-center select-none pointer-events-auto"
+            className="sm-logo absolute left-1/2 -translate-x-1/2 flex items-center select-none pointer-events-auto"
             aria-label="Logo"
           >
             <div className="relative h-8 w-8 rounded-full overflow-hidden bg-white">
@@ -671,7 +671,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 .sm-scope .staggered-menu-wrapper[data-open] .sm-logo {
   pointer-events: auto !important;
 }
-.sm-scope .staggered-menu-header { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 2em; background: transparent; pointer-events: none; z-index: 20; }
+.sm-scope .staggered-menu-header { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: flex-end; padding: 2em; background: transparent; pointer-events: none; z-index: 20; }
 .sm-scope .staggered-menu-header > * { pointer-events: auto; }
 .sm-scope .sm-logo { display: flex; align-items: center; user-select: none; }
 .sm-scope .sm-logo-img { display: block; height: 32px; width: auto; object-fit: contain; }
@@ -721,7 +721,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   .sm-scope .staggered-menu-wrapper[data-open] .sm-logo-img { filter: invert(100%); }
 }
 @media (max-width: 400px) {
-  .sm-scope .staggered-menu-header { padding: 1.1em 1em; }
+  .sm-scope .staggered-menu-header { padding: 0.75em 1em; }
   .sm-scope .sm-logo p { font-size: 0.95rem; }
   .sm-scope .sm-toggle { font-size: 1.5rem; }
   .sm-scope .staggered-menu-panel { padding: 5em 1.25em 1.5em 1.25em; }

@@ -95,7 +95,7 @@ export default function EventCard({
                 {event.org}
               </p>
             )}
-            <h3 className="text-xl min-[401px]:text-2xl md:text-3xl font-extrabold text-white leading-tight line-clamp-2">
+            <h3 className="text-step-2 font-extrabold text-white leading-tight line-clamp-2">
               {event.title}
             </h3>
           </div>

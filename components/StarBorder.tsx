@@ -54,7 +54,7 @@ const StarBorder = <T extends React.ElementType = "button">({
       />
 
       {/* inner content */}
-      <div className="relative z-10 bg-[#1D1D1D] border text-light-green font-bold text-center text-[16px] py-3 px-[26px] rounded-4xl">
+      <div className="relative z-10 bg-[#1D1D1D] border text-light-green font-bold text-center text-base py-3 px-[26px] rounded-4xl">
         {children}
       </div>
     </Component>

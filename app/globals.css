@@ -3,8 +3,44 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Type scale. The 86% dial sets the size of everything in rem, spacing included. */
+html {
+  font-size: 86%;
+}
+
 body {
-  scroll-behavior: smooth;
+  font-size: 1.125rem;
+}
+
+@theme {
+  --container-7xl: 90rem; /* wider pages: the 86% dial had narrowed them */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-step-2: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+  --text-step-2--line-height: 1.2;
+  --text-step-3: clamp(1.6rem, 1.15rem + 1.35vw, 2.2rem);
+  --text-step-3--line-height: 1.15;
+  --text-step-4: clamp(1.95rem, 1.3rem + 2.3vw, 3.3rem);
+  --text-step-4--line-height: 1.1;
+  --text-step-5: clamp(2.1rem, 1.2rem + 3.2vw, 4.2rem);
+  --text-step-5--line-height: 1.05;
+  --text-hero: clamp(2rem, 1rem + 5vw, 2.7rem);
+  --text-hero--line-height: 1.1;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --text-hero: clamp(2rem, 1rem + 2.3vw, 3.3rem);
+  }
+}
+
+
+body {
   -ms-overflow-style: none;
   scrollbar-width: none;
   margin: 0;
@@ -53,7 +89,8 @@ body::-webkit-scrollbar {
   --color-dark-green: var(--navy);
 
   --font-sans: var(--font-plus-jakarta), sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-heading: var(--font-space-mono), ui-monospace, monospace;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 8px);
   --radius-md: calc(var(--radius) - 4px);
@@ -191,4 +228,77 @@ textarea {
 
 .glass-panel-dark {
   @apply bg-black/20 backdrop-blur-2xl border border-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)];
+}
+
+/* Degree program panels: slanted slices, overlapped so the slanted edges sit side by side. */
+.slant-panel {
+  --slant: 1.75rem;
+  margin-top: calc(var(--slant) * -1 + 6px);
+  clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
+}
+.slant-panel:first-of-type {
+  margin-top: 0;
+}
+@media (min-width: 1024px) {
+  .slant-panel {
+    --slant: 5.5rem;
+    margin-top: 0;
+    margin-left: calc(var(--slant) * -1 + 8px);
+    clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+  .slant-panel:first-of-type {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .slant-panel {
+    --slant: 9rem;
+  }
+}
+
+/* Video speed extensions overlay their own skip and reset buttons on every video; keep them off this site. */
+.vsc-controller {
+  display: none !important;
+}
+
+/* Phone menu logo over the white scrolled bar; the open menu keeps its own colours. */
+[data-scrolled="true"] .staggered-menu-wrapper:not([data-open]) .sm-logo p {
+  color: var(--navy);
+}
+
+/* Headings use Space Mono, bold. Unlayered to beat font utilities; monospace runs wide, so tighten it. */
+h1:not(.font-mono),
+h2:not(.font-mono),
+h3:not(.font-mono) {
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* Microinteractions: small, shared feedback. `scale` and `translate` don't clash with transform animations. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(main, footer, header) :where(button, a) svg {
+    transition: translate 0.2s ease, rotate 0.2s ease;
+  }
+  /* Arrows lean the way they point. */
+  :where(button, a):hover svg.lucide-arrow-right {
+    translate: 4px 0;
+  }
+  :where(button, a):hover svg.lucide-arrow-left {
+    translate: -4px 0;
+  }
+  /* Anything clickable gives a little when pressed. */
+  :where(button:not(:disabled), a[href]):active {
+    scale: 0.96;
+  }
+  /* The program panels are whole-screen slices; shrinking one looks broken. */
+  a.slant-panel:active {
+    scale: 1;
+  }
+}
+
+/* Form fields light up while you type in them. */
+:where(main) :where(input, textarea, select):focus-visible {
+  box-shadow: 0 0 0 3px rgb(196 255 71 / 0.35);
 }

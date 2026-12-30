@@ -25,7 +25,7 @@ const GalleryBanner: React.FC = () => {
         >
           {[...items1, ...items1].map((text, i) => (
             <div key={i} className="flex items-center whitespace-nowrap">
-              <span className=" px-4 min-[401px]:px-6 text-[11px] min-[401px]:text-xs md:text-sm font-bold text-[#9EA1A6] tracking-widest uppercase">
+              <span className=" px-4 min-[401px]:px-6 text-xs min-[401px]:text-xs md:text-sm font-bold text-[#9EA1A6] tracking-widest uppercase">
                 {text}
               </span>
 

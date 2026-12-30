@@ -98,7 +98,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                   key={href}
                   href={href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex h-11 items-center gap-3 rounded-control px-3 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon ${
+                  className={`flex h-11 items-center gap-3 rounded-control px-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon ${
                     active ? "bg-neon text-navy" : "text-white/70 hover:bg-white/10 hover:text-white"
                   }`}
                 >
@@ -114,7 +114,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 items-center gap-3 rounded-control px-3 text-[15px] font-semibold text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-neon"
+              className="flex h-11 items-center gap-3 rounded-control px-3 text-base font-semibold text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-neon"
             >
               <ExternalLink size={19} aria-hidden="true" />
               View website
@@ -163,7 +163,7 @@ function LogoutButton() {
       type="button"
       onClick={handleLogout}
       disabled={busy}
-      className="flex h-11 w-full items-center gap-3 rounded-control px-3 text-[15px] font-semibold text-red-300 transition-colors hover:bg-red-400/10 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-neon disabled:opacity-60"
+      className="flex h-11 w-full items-center gap-3 rounded-control px-3 text-base font-semibold text-red-300 transition-colors hover:bg-red-400/10 hover:text-red-200 focus-visible:outline-2 focus-visible:outline-neon disabled:opacity-60"
     >
       <LogOut size={19} aria-hidden="true" />
       {busy ? "Signing out…" : "Sign out"}

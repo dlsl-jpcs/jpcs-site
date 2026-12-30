@@ -216,7 +216,7 @@ export default function EventsManagement() {
       </div>
 
       <section className={`${panelClass} overflow-hidden`} aria-busy={loading}>
-        <div className="hidden grid-cols-[2.75rem_minmax(0,1fr)_15rem_7rem_5rem] gap-x-4 border-b border-zinc-200 bg-zinc-50 px-5 py-2.5 text-[13px] font-semibold text-zinc-500 md:grid">
+        <div className="hidden grid-cols-[2.75rem_minmax(0,1fr)_15rem_7rem_5rem] gap-x-4 border-b border-zinc-200 bg-zinc-50 px-5 py-2.5 text-xs font-semibold text-zinc-500 md:grid">
           <span className="col-span-2">Event</span>
           <span>Date and time</span>
           <span>Status</span>

@@ -231,7 +231,7 @@ export default function MessagesManagement() {
                   </a>
                 </p>
                 {selected.created_at && (
-                  <p className="mt-0.5 text-[13px] text-zinc-500">
+                  <p className="mt-0.5 text-xs text-zinc-500">
                     Received {fullDate.format(new Date(selected.created_at))}
                   </p>
                 )}
@@ -252,7 +252,7 @@ export default function MessagesManagement() {
                 </div>
               </div>
               <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">
-                <p className="max-w-prose text-[15px] leading-relaxed whitespace-pre-wrap break-words text-zinc-800">
+                <p className="max-w-prose text-base leading-relaxed whitespace-pre-wrap break-words text-zinc-800">
                   {selected.message}
                 </p>
               </div>

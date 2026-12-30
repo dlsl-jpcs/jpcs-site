@@ -203,7 +203,7 @@ export default function ProjectsManagement() {
       <p role="status" className="sr-only">{announce}</p>
 
       <section className={`${panelClass} overflow-hidden`} aria-busy={loading}>
-        <div className="hidden grid-cols-[2.25rem_2.75rem_minmax(0,1fr)_11rem_6rem_5rem] gap-x-4 border-b border-zinc-200 bg-zinc-50 px-5 py-2.5 text-[13px] font-semibold text-zinc-500 md:grid">
+        <div className="hidden grid-cols-[2.25rem_2.75rem_minmax(0,1fr)_11rem_6rem_5rem] gap-x-4 border-b border-zinc-200 bg-zinc-50 px-5 py-2.5 text-xs font-semibold text-zinc-500 md:grid">
           <span>Order</span>
           <span className="col-span-2">Project</span>
           <span>Date</span>
@@ -342,14 +342,14 @@ export default function ProjectsManagement() {
                       {form.gallery.length}/{MAX_GALLERY_IMAGES}
                     </span>
                   </Button>
-                  <p className="mt-1.5 text-[13px] text-zinc-500">
+                  <p className="mt-1.5 text-xs text-zinc-500">
                     {form.image
                       ? "Extra photos appear in the project details, after the cover."
                       : "Add a cover photo first."}
                   </p>
                 </>
               ) : (
-                <p className="text-[13px] text-zinc-500">
+                <p className="text-xs text-zinc-500">
                   That&apos;s the most extra photos a project can have ({MAX_GALLERY_IMAGES}).
                 </p>
               )}

@@ -237,7 +237,7 @@ export default function OfficersManagement() {
                         <div className="min-w-0">
                           <p className="truncate font-bold text-navy">{officer.name}</p>
                           <p className="truncate text-sm text-zinc-600">{officer.position}</p>
-                          <p className="truncate text-[13px] text-zinc-500">
+                          <p className="truncate text-xs text-zinc-500">
                             {officer.year} {officer.course}
                           </p>
                         </div>

@@ -11,9 +11,7 @@ export const CHAT_LINKS: { href: string; label: string }[] = [
   { href: "/#about", label: "About JPCS" },
   { href: "/#programs", label: "Programs" },
   { href: "/#projects", label: "Projects" },
-  { href: "/#gallery", label: "Gallery highlights" },
   { href: "/#contact", label: "Contact us" },
-  { href: "/gallery", label: "Full gallery" },
   { href: "/calendar", label: "Calendar of activities" },
   ...programs.map((p) => ({ href: `/programs/${p.slug}`, label: `${p.short} program` })),
 ];

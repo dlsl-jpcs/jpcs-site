@@ -250,7 +250,7 @@ export default function ChatPanel({ onClose }: { onClose: () => void }) {
             <ArrowUp className="h-5 w-5" strokeWidth={2.6} />
           </button>
         </div>
-        <p className="mt-2 text-center text-[11px] text-white/40">Answers can be wrong. Don&apos;t share personal info.</p>
+        <p className="mt-2 text-center text-xs text-white/40">Answers can be wrong. Don&apos;t share personal info.</p>
       </form>
     </motion.div>
   );
