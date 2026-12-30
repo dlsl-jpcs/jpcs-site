@@ -7,7 +7,7 @@ import FloatingIcons from "./FloatingIcons";
 
 const Main = () => {
   return (
-    <section className="relative pt-24 min-[401px]:pt-28 md:pt-32 pb-0 lg:pb-24 px-4 min-[401px]:px-6 md:px-16 overflow-hidden z-10 rounded-t-[3rem] -mt-10">
+    <section className="relative pt-16 min-[401px]:pt-20 md:pt-20 pb-0 lg:pb-12 px-4 min-[401px]:px-6 md:px-16 overflow-hidden z-10 rounded-t-[3rem] -mt-10">
  
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 

@@ -10,7 +10,7 @@ import ScrambleText from "@/components/tech/ScrambleText";
 const FOCUS: Record<string, string> = {
   bscs: "object-center",
   bsit: "object-[36%_50%]",
-  act: "object-[34%_50%]",
+  act: "object-[44%_50%]",
 };
 
 // Muted clip that only downloads and plays while its panel is expanded.
@@ -27,13 +27,13 @@ const stop = (panel: HTMLElement) => {
 const ProgramsUnder = () => {
   return (
     <section id="programs" className="relative overflow-hidden bg-[#F4F4F5]">
-      <div className="group/row flex flex-col lg:h-[40rem] lg:flex-row">
+      <div className="group/row flex flex-col lg:h-[100svh] lg:min-h-[44rem] lg:flex-row">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="flex shrink-0 flex-col justify-center px-4 py-16 md:px-8 lg:w-[29%] lg:py-0 lg:pl-12 lg:pr-0 xl:w-[calc(max(3rem,(100%-80rem)/2)+23rem)] xl:pl-[max(3rem,calc((100%-80rem)/2))]"
+          className="flex shrink-0 flex-col justify-center px-4 py-10 md:px-8 lg:w-[29%] lg:py-0 lg:pl-12 lg:pr-0 xl:w-[calc(max(3rem,(100%-90rem)/2)+23rem)] xl:pl-[max(3rem,calc((100%-90rem)/2))]"
         >
           <h2 className="text-step-4 font-extrabold text-navy tracking-tight mb-6 leading-tight">
             Degree{" "}
@@ -61,7 +61,7 @@ const ProgramsUnder = () => {
             className="slant-panel group relative block h-[23rem] overflow-hidden bg-charcoal outline-none lg:h-full lg:min-w-0 lg:flex-[1_1_0%] lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:flex-[2.2_1_0%] lg:focus-visible:flex-[2.2_1_0%] motion-reduce:transition-none"
           >
             <Image
-              src={`/programs/${{ bscs: "bscs-center", bsit: "bsit-82" }[prog.slug] ?? `${prog.slug}-thumb`}.webp`}
+              src={`/programs/${{ bscs: "bscs-center", bsit: "bsit-82", act: "act-center" }[prog.slug] ?? `${prog.slug}-thumb`}.webp`}
               alt=""
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"

@@ -97,7 +97,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative py-20 min-[401px]:py-28 md:py-32 px-4 min-[401px]:px-6 md:px-16 overflow-hidden bg-white z-30 rounded-t-[3rem] -mt-10 shadow-[0_-20px_50px_rgba(0,0,0,0.05)]"
+      className="relative py-14 min-[401px]:py-16 md:py-20 px-4 min-[401px]:px-6 md:px-16 overflow-hidden bg-white z-30 rounded-t-[3rem] -mt-10 shadow-[0_-20px_50px_rgba(0,0,0,0.05)]"
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
       {/* Bottom corners, above the 40px the footer's rounded top overlaps; phones stack too tightly. */}

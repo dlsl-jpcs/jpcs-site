@@ -13,6 +13,7 @@ body {
 }
 
 @theme {
+  --container-7xl: 90rem; /* wider pages: the 86% dial had narrowed them */
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.5;
   --text-sm: 0.875rem;

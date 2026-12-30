@@ -52,7 +52,7 @@ const Footer = () => {
       ref={footerRef}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
-      className="relative bg-navy pt-20 min-[401px]:pt-28 pb-10 min-[401px]:pb-12 px-4 min-[401px]:px-6 overflow-hidden rounded-t-[3rem] -mt-10 z-40 shadow-[0_-30px_60px_rgba(0,0,0,0.3)]"
+      className="relative bg-navy pt-14 min-[401px]:pt-16 pb-10 min-[401px]:pb-12 px-4 min-[401px]:px-6 overflow-hidden rounded-t-[3rem] -mt-10 z-40 shadow-[0_-30px_60px_rgba(0,0,0,0.3)]"
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
       <GridSpotlight />

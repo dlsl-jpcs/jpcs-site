@@ -45,7 +45,7 @@ export default function ProjectsEvents() {
       {/* Heading block in normal flow, so the carousel below never overlaps it. Behind it, the
           white crescent: an ellipse-bottomed shape wider than the screen (the section clips it),
           so its edges meet the navy on a slope instead of curling straight down. */}
-      <div className="relative z-10 px-4 pt-20 pb-12 text-center min-[401px]:px-6 sm:pt-24 sm:pb-16 lg:pb-20">
+      <div className="relative z-10 px-4 pt-14 pb-8 text-center min-[401px]:px-6 sm:pt-16 sm:pb-10 lg:pb-12">
         <div
           aria-hidden="true"
           className="absolute inset-y-0 -inset-x-[8%] -z-10 overflow-hidden bg-[#F4F4F5] [--curve:6rem] sm:[--curve:10rem] lg:[--curve:15rem]"

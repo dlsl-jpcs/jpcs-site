@@ -108,7 +108,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative min-h-screen flex flex-col justify-center bg-gradient-to-br from-navy to-charcoal pt-28 pb-16 md:py-24 overflow-hidden"
+        className="relative min-h-screen flex flex-col justify-center bg-gradient-to-br from-navy to-charcoal pt-28 pb-16 md:py-20 overflow-hidden"
       >
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
         <GridSpotlight />
@@ -181,7 +181,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
         <GridSpotlight />
         <Ticker subjects={program.curriculum} />
 
-        <div className="relative z-10 px-6 md:px-16 py-14 md:py-24 max-w-7xl mx-auto">
+        <div className="relative z-10 px-6 md:px-16 py-12 md:py-16 max-w-7xl mx-auto">
           <Reveal>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
