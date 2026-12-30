@@ -7,7 +7,6 @@ import {
   useTransform,
 } from "framer-motion";
 import Events from "./events/Events";
-import Typewriter from "./tech/Typewriter";
 
 interface UpcomingEvent {
   org: string;
@@ -160,15 +159,8 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="inline-flex gap-2 text-left font-mono text-xs min-[401px]:text-sm md:text-base text-white/60 max-w-md mt-3 min-[401px]:mt-2 leading-relaxed md:ml-6 lg:ml-2">
-              <span aria-hidden="true" className="text-neon">
-                &gt;
-              </span>
-              <Typewriter
-                text="Exploring limitless opportunities through innovation"
-                delay={900}
-                speed={32}
-              />
+            <p className="inline-flex gap-2 text-left text-xs min-[401px]:text-sm md:text-base text-white/60 max-w-md mt-3 min-[401px]:mt-2 leading-relaxed md:ml-6 lg:ml-2">
+              Exploring limitless opportunities through innovation
             </p>
           </motion.div>
 

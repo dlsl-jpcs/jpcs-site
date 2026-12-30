@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import BlindsTransition from "@/components/about/BlindsTransition";
 import About from "@/components/about/About";
 import ProgramsUnder from "@/components/about/ProgramsUnder";
 
@@ -68,10 +69,7 @@ export default function LazySections() {
     <>
       <div ref={sentinelRef} className="h-px w-full" aria-hidden="true" />
       {isVisible && (
-        <>
-          <About />
-          <ProgramsUnder />
-        </>
+        <BlindsTransition anchor="programs" from={<About />} to={<ProgramsUnder />} />
       )}
     </>
   );

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import SubpageShell from "@/components/SubpageShell";
-import GridSpotlight from "@/components/tech/GridSpotlight";
 import ScrambleText from "@/components/tech/ScrambleText";
 
 const primary =
@@ -24,8 +23,7 @@ export default function ErrorScreen({
   return (
     <SubpageShell>
       <section className="relative flex min-h-screen items-center overflow-hidden bg-navy pb-32 pt-28 text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-        <GridSpotlight />
+        <div className="pointer-events-none absolute inset-0" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 min-[401px]:px-6 md:px-16">
           <h1 className="text-step-5 font-extrabold leading-[1.05] tracking-tight">

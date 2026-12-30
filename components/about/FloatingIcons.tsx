@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -11,10 +11,13 @@ import {
   useVelocity,
 } from "framer-motion";
 
-// depth: how far the icon travels on scroll (negative moves against the page).
+// depth: px travelled over the scroll (negative moves against the page). spin: degrees turned.
 const ICONS = [
-  { name: "code", depth: 14, tilt: -10, time: 5.5, className: "left-[74%] -top-[34%] w-24 lg:left-[82%] lg:-top-[18%] lg:w-28 xl:left-[102%] xl:-top-[6%] xl:w-36" },
-  { name: "bot", depth: -14, tilt: 8, time: 6.5, className: "left-[76%] top-[20%] w-28 lg:left-[76%] lg:top-[16%] lg:w-36 xl:left-[103%] xl:top-[50%] xl:w-40" },
+  { name: "laptop", depth: 60, spin: 8, time: 6, className: "left-[18%] top-[26%] z-10 w-[62%]" },
+  { name: "bot-blue", depth: -130, spin: -14, time: 6.5, className: "right-0 top-0 z-20 w-[38%]" },
+  { name: "code", depth: 160, spin: 22, time: 5.5, className: "left-0 top-[2%] w-[34%]" },
+  { name: "invader", depth: -90, spin: 24, time: 7, className: "left-[2%] bottom-0 z-20 w-[31%]" },
+  { name: "chip", depth: 140, spin: -28, time: 5, className: "right-[3%] bottom-[2%] z-20 w-[33%]" },
 ];
 
 type IconProps = (typeof ICONS)[number] & {
@@ -25,28 +28,33 @@ type IconProps = (typeof ICONS)[number] & {
 };
 
 // Each motion layer owns its own element, so scroll, idle float and hover never fight over one transform.
-function Icon({ name, depth, tilt, time, className, index, progress, lean, reduce }: IconProps) {
+function Icon({ name, depth, spin, time, className, index, progress, lean, reduce }: IconProps) {
   const y = useTransform(progress, [0, 1], reduce ? [0, 0] : [depth, -depth]);
+  const rotate = useTransform(progress, [0, 1], reduce ? [0, 0] : [-spin, spin]);
+  // Each piece swells as it passes the middle of the screen.
+  const scale = useTransform(progress, [0, 0.5, 1], reduce ? [1, 1, 1] : [0.8, 1.08, 0.9]);
 
   return (
-    <motion.div style={{ y, rotate: lean }} className={`absolute ${className}`}>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.4 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.2 + index * 0.1 }}
-      >
+    <motion.div style={{ y, rotate, scale }} className={`absolute ${className}`}>
+      <motion.div style={{ rotate: lean }}>
         <motion.div
-          animate={reduce ? undefined : { y: [0, -12, 0], rotate: [tilt, -tilt / 2, tilt] }}
-          transition={{ duration: time, repeat: Infinity, ease: "easeInOut" }}
+          initial={{ opacity: 0, scale: 0.4 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.15 + index * 0.12 }}
         >
           <motion.div
-            whileHover={reduce ? undefined : { scale: 1.25, rotate: -tilt * 1.5 }}
-            whileTap={reduce ? undefined : { scale: 0.85 }}
-            transition={{ type: "spring", stiffness: 300, damping: 10 }}
-            className="pointer-events-auto cursor-pointer drop-shadow-[0_12px_14px_rgba(11,19,43,0.18)]"
+            animate={reduce ? undefined : { y: [0, -14, 0] }}
+            transition={{ duration: time, repeat: Infinity, ease: "easeInOut" }}
           >
-            <Image src={`/about/${name}.webp`} alt="" width={560} height={560} sizes="(min-width: 1024px) 256px, 144px" draggable={false} className="w-full h-auto select-none" />
+            <motion.div
+              whileHover={reduce ? undefined : { scale: 1.15, rotate: 6 }}
+              whileTap={reduce ? undefined : { scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 300, damping: 10 }}
+              className="pointer-events-auto cursor-pointer drop-shadow-[0_18px_22px_rgba(11,19,43,0.18)]"
+            >
+              <Image src={`/about/${name}.webp`} alt="" width={560} height={560} sizes="(min-width: 1024px) 384px, 62vw" draggable={false} className="h-auto w-full select-none" />
+            </motion.div>
           </motion.div>
         </motion.div>
       </motion.div>
@@ -56,18 +64,27 @@ function Icon({ name, depth, tilt, time, className, index, progress, lean, reduc
 
 export default function FloatingIcons() {
   const ref = useRef<HTMLDivElement>(null);
+  // The pieces are smaller on phones, so they travel less too.
+  const [travel, setTravel] = useState(1);
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 639px)");
+    const apply = () => setTravel(phone.matches ? 0.3 : 1);
+    apply();
+    phone.addEventListener("change", apply);
+    return () => phone.removeEventListener("change", apply);
+  }, []);
   const reduce = useReducedMotion() ?? false;
   const { scrollY } = useScroll();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  // Springs let the icons coast and settle after the user stops scrolling.
+  // Springs let the pieces coast and settle after the user stops scrolling.
   const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 18 });
   const velocity = useSpring(useVelocity(scrollY), { stiffness: 200, damping: 20 });
-  const lean = useTransform(velocity, [-2000, 2000], reduce ? [0, 0] : [-25, 25]);
+  const lean = useTransform(velocity, [-2000, 2000], reduce ? [0, 0] : [-20, 20]);
 
   return (
-    <div ref={ref} aria-hidden="true" className="absolute inset-0 pointer-events-none">
+    <div ref={ref} aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[15rem] sm:max-w-[26rem] lg:max-w-[40rem]">
       {ICONS.map((icon, index) => (
-        <Icon key={icon.name} {...icon} index={index} progress={progress} lean={lean} reduce={reduce} />
+        <Icon key={icon.name} {...icon} depth={icon.depth * travel} index={index} progress={progress} lean={lean} reduce={reduce} />
       ))}
     </div>
   );

@@ -79,8 +79,8 @@ export default function GalleryContainer({
         aria-hidden="true"
         className="
           absolute inset-0 pointer-events-none
-          bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)]
-          bg-[size:4rem_4rem]
+         
+         
           [mask-image:radial-gradient(ellipse_100%_100%_at_50%_50%,#000_60%,transparent_100%)]
         "
       />

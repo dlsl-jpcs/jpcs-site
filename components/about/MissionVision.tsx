@@ -1,6 +1,7 @@
 
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
+import { stagger } from "@/lib/reveal";
 import StarBorder from "@/components/reactbits/StarBorder";
 import { MISSION, MISSION_PILLARS, VISION_ITEMS } from "@/data/about";
 
@@ -19,7 +20,7 @@ const MissionVision = () => {
 
   return (
     <section className="py-12 min-[401px]:py-14 px-4 min-[401px]:px-6 md:px-16 relative z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000009_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid lg:grid-cols-2 gap-6 min-[401px]:gap-8 md:gap-12 items-start">
@@ -50,13 +51,14 @@ const MissionVision = () => {
                 </p>
     
                 <div className="flex flex-wrap gap-3">
-                  {MISSION_PILLARS.map((pillar) => (
-                    <span
+                  {MISSION_PILLARS.map((pillar, i) => (
+                    <motion.span
                       key={pillar}
+                      {...stagger(i)}
                       className="px-4 min-[401px]:px-5 py-1.5 min-[401px]:py-2 bg-white/10 text-white rounded-full text-xs min-[401px]:text-sm font-bold tracking-wide backdrop-blur-md"
                     >
                       {pillar}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
                 </div>
@@ -87,7 +89,7 @@ const MissionVision = () => {
     
                 <div className="space-y-6 min-[401px]:space-y-8">
                   {VISION_ITEMS.map((item, index) => (
-                    <div key={index} className="flex items-start gap-4 min-[401px]:gap-6 group">
+                    <motion.div key={index} {...stagger(index)} className="flex items-start gap-4 min-[401px]:gap-6 group">
                       <span className="text-2xl min-[401px]:text-3xl font-black text-neon/40 group-hover:text-neon transition-colors duration-300 mt-1">
                         {item.number}
                       </span>
@@ -99,7 +101,7 @@ const MissionVision = () => {
                           {item.description}
                         </p>
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
                 </div>

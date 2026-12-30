@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { stagger } from "@/lib/reveal";
 import { programs } from "@/data/programs";
 import ScrambleText from "@/components/tech/ScrambleText";
 
@@ -26,7 +27,7 @@ const stop = (panel: HTMLElement) => {
 
 const ProgramsUnder = () => {
   return (
-    <section id="programs" className="relative overflow-hidden bg-[#F4F4F5]">
+    <section className="relative overflow-hidden bg-navy">
       <div className="group/row flex flex-col lg:h-[100svh] lg:min-h-[44rem] lg:flex-row">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -35,22 +36,22 @@ const ProgramsUnder = () => {
           transition={{ duration: 0.6 }}
           className="flex shrink-0 flex-col justify-center px-4 py-10 md:px-8 lg:w-[29%] lg:py-0 lg:pl-12 lg:pr-0 xl:w-[calc(max(3rem,(100%-90rem)/2)+23rem)] xl:pl-[max(3rem,calc((100%-90rem)/2))]"
         >
-          <h2 className="text-step-4 font-extrabold text-navy tracking-tight mb-6 leading-tight">
+          <h2 className="text-step-4 font-extrabold text-white tracking-tight mb-6 leading-tight">
             Degree{" "}
-            <span className="bg-neon px-5 py-2 rounded-full inline-block transform -rotate-2">
+            <span className="bg-neon text-navy px-5 py-2 rounded-full inline-block transform -rotate-2">
               <ScrambleText text="Programs" />
             </span>
           </h2>
-          <p className="max-w-xs text-navy/60 text-lg font-medium">
-            Explore the cutting-edge academic tracks under the Junior Philippine
-            Computer Society.
+          <p className="max-w-xs text-white/70 text-lg font-medium">
+            Three programs, one community. Find the one that takes you where you want to go.
           </p>
         </motion.div>
 
         {programs.map((prog, index) => (
           // The panel being pointed at grows, and flexbox pushes the others aside.
-          <Link
+          <MotionLink
             key={prog.slug}
+            {...stagger(index)}
             href={`/programs/${prog.slug}`}
             aria-label={`Explore ${prog.title} track`}
             // Touch has no expand step, so only a mouse or keyboard focus starts the clip.
@@ -99,7 +100,7 @@ const ProgramsUnder = () => {
                 </div>
               </div>
             </div>
-          </Link>
+          </MotionLink>
         ))}
         {/* Room for the last slant, so it ends on the page colour. */}
         <div aria-hidden="true" className="hidden w-10 shrink-0 lg:block" />
@@ -107,5 +108,7 @@ const ProgramsUnder = () => {
     </section>
   );
 };
+
+const MotionLink = motion.create(Link);
 
 export default ProgramsUnder;

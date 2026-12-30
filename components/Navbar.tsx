@@ -19,7 +19,7 @@ const NAV_ITEMS = [
   { name: "About", link: "#about" },
   { name: "Programs", link: "#programs" },
   { name: "Projects", link: "#projects" },
-  { name: "Gallery", link: "#gallery" },
+  // { name: "Achievements", link: "#achievements" }, // hidden for now
   { name: "Officers", link: "#officers" },
 ];
 
@@ -31,9 +31,28 @@ const SOCIAL_ITEMS = [
 // Sections tracked for the active nav pill; #contact has no pill, so none is highlighted there.
 const SPY_TARGETS = [...NAV_ITEMS.map((item) => item.link), "#contact"];
 
+/** True when whatever is scrolled under the bar is light, so the text must be dark. */
+const isLightBehind = (across: number) => {
+  for (const hit of document.elementsFromPoint(window.innerWidth * across, 30)) {
+    if (hit.closest("[data-navbar]")) continue;
+    for (let el: Element | null = hit; el; el = el.parentElement) {
+      if (el.tagName === "VIDEO" || el.tagName === "IMG") return false;
+      const [r, g, b, a = 1] = getComputedStyle(el).backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0];
+      // Tailwind 4 can report oklab()/lab(); its first number is lightness.
+      const color = getComputedStyle(el).backgroundColor;
+      if (/^(ok)?l(ab|ch)\(/.test(color)) {
+        const lightness = color.startsWith("ok") ? r : r / 100;
+        if ((g === undefined ? 1 : color.includes("/") ? Number(color.split("/")[1].replace(")", "")) : 1) > 0.5) return lightness > 0.6;
+      } else if (a > 0.5) return 0.299 * r + 0.587 * g + 0.114 * b > 150;
+    }
+  }
+  return false;
+};
+
 const Navbar = () => {
   // Past the first few pixels the bar turns from see-through to solid white.
   const [scrolled, setScrolled] = useState(false);
+  const [[leftLight, midLight, rightLight], setLight] = useState<boolean[]>([false, false, false]);
   const [activeLink, setActiveLink] = useState("#home");
   const tickingRef = useRef(false);
   const clickCountRef = useRef(0);
@@ -47,21 +66,30 @@ const Navbar = () => {
   const scrollToSection = (sectionId: string) => {
     if (!sectionId.startsWith("#")) return;
     if (pathname !== "/") {
+      // Tells the home page to mount its lazy sections before scrolling.
+      if (sectionId !== "#home") sessionStorage.setItem("scrollTo", sectionId);
       router.push(`/${sectionId}`);
       return;
     }
-    const element = document.querySelector(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      sessionStorage.setItem("scrollTo", sectionId);
-      window.dispatchEvent(new Event("load-sections"));
-    }
+    // Sections above the target may not be mounted yet, and would push it down mid-scroll.
+    window.dispatchEvent(new Event("load-sections"));
+    window.setTimeout(() => {
+      document.querySelector(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
   };
 
   useEffect(() => {
+    let settle = 0;
+    const sample = () => {
+      const next = [0.15, 0.5, 0.85].map((x) => window.scrollY > 24 && isLightBehind(x));
+      setLight((prev) => (prev.every((v, i) => v === next[i]) ? prev : next));
+    };
     const updateNavbar = () => {
       setScrolled(window.scrollY > 24);
+      sample();
+      // And once more after motion settles.
+      window.clearTimeout(settle);
+      settle = window.setTimeout(sample, 350);
 
       // Active section: the last one whose top has passed 35% of the viewport. Only the home
       // page has these sections; elsewhere nothing in the pill is highlighted.
@@ -89,14 +117,15 @@ const Navbar = () => {
 
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(settle);
     };
   }, [isHome]);
 
-  const linkClass = (active: boolean) =>
-    `relative py-2 text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:transition-transform hover:after:scale-x-100 focus-visible:outline-2 focus-visible:outline-offset-4 ${
-      scrolled
-        ? "text-navy after:bg-navy focus-visible:outline-navy"
-        : "text-white after:bg-neon focus-visible:outline-neon"
+  const linkClass = (active: boolean, light: boolean) =>
+    `relative rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] whitespace-nowrap transition-[background-color,color,translate,scale] duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:scale-x-0 after:transition-transform hover:after:scale-x-100 ${
+      light
+        ? "text-navy hover:bg-navy/10 after:bg-navy focus-visible:outline-navy"
+        : "text-white hover:bg-white/15 after:bg-neon focus-visible:outline-neon"
     } ${active ? "after:scale-x-100" : ""}`;
 
   const sectionLink = ({ name, link }: (typeof NAV_ITEMS)[number]) => (
@@ -108,7 +137,7 @@ const Navbar = () => {
         e.preventDefault();
         scrollToSection(link);
       }}
-      className={linkClass(activeLink === link)}
+      className={linkClass(activeLink === link, link === "#officers" ? rightLight : leftLight)}
     >
       {name}
     </a>
@@ -117,15 +146,16 @@ const Navbar = () => {
   return (
     <>
       <header
+        data-navbar
         className={`fixed top-0 left-0 z-40 hidden w-full px-6 transition-[background-color,box-shadow] duration-300 xl:block 2xl:px-12 ${
           scrolled
-            ? "bg-white/95 shadow-[0_10px_30px_-15px_rgba(11,19,43,0.35)] backdrop-blur-md"
+            ? "backdrop-blur-xl backdrop-saturate-150"
             : "bg-gradient-to-b from-black/60 to-transparent"
         }`}
       >
         {/* Equal side columns keep the logo in the true centre. */}
         <div className="mx-auto grid h-14 max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-6">
-          <nav aria-label="Sections" className="flex items-center gap-5 2xl:gap-7">
+          <nav aria-label="Sections" className="flex items-center gap-1 2xl:gap-3">
             {navItems.filter((item) => item.link !== "#officers").map(sectionLink)}
           </nav>
 
@@ -165,25 +195,25 @@ const Navbar = () => {
             </div>
             <p
               className={`font-extrabold text-xl tracking-tight transition-colors duration-500 ${
-                scrolled ? "text-navy" : "text-white"
+                midLight ? "text-navy" : "text-white"
               }`}
             >
               JPCS<span className="text-neon">.</span>
             </p>
           </button>
 
-          <div className="flex items-center justify-end gap-6">
+          <div className="flex items-center justify-end gap-2">
             {navItems.filter((item) => item.link === "#officers").map(sectionLink)}
-            <Link href="/calendar" className={linkClass(pathname === "/calendar")}>
+            <Link href="/calendar" className={linkClass(pathname === "/calendar", rightLight)}>
               Calendar
             </Link>
             <button
               type="button"
               onClick={() => scrollToSection("#contact")}
-              className={`border px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] whitespace-nowrap transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 ${
-                scrolled
-                  ? "border-navy bg-navy text-white hover:bg-navy-light focus-visible:outline-navy"
-                  : "border-white text-white hover:bg-white hover:text-navy focus-visible:outline-neon"
+              className={`ml-2 rounded-full border px-5 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] whitespace-nowrap transition-[background-color,border-color,color,translate,scale,box-shadow] duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-neon hover:bg-neon hover:text-navy hover:shadow-[0_8px_24px_-6px_rgba(196,255,71,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                rightLight
+                  ? "border-navy bg-navy text-white focus-visible:outline-navy"
+                  : "border-white text-white focus-visible:outline-neon"
               }`}
             >
               Contact Us
@@ -194,12 +224,13 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
+        data-navbar
         className="fixed top-0 left-0 z-50 w-full xl:hidden"
-        data-scrolled={scrolled}
+        data-scrolled={midLight}
       >
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-0 h-14 bg-white/95 shadow-[0_10px_30px_-15px_rgba(11,19,43,0.35)] transition-opacity duration-300 ${
+          className={`pointer-events-none absolute inset-x-0 top-0 h-14 backdrop-blur-xl backdrop-saturate-150 transition-opacity duration-300 ${
             scrolled ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -218,7 +249,7 @@ const Navbar = () => {
           displaySocials={true}
           displayItemNumbering={true}
           logoUrl="/jpcslogo.png"
-          menuButtonColor={scrolled ? "#0B132B" : "#C4FF47"}
+          menuButtonColor={rightLight ? "#0B132B" : "#C4FF47"}
           openMenuButtonColor="#0B132B"
           accentColor="#C4FF47"
           isFixed={true}

@@ -1,7 +1,6 @@
 "use client";
 import React, { useRef } from "react";
 import { motion, useSpring } from "framer-motion";
-import GridSpotlight from "./tech/GridSpotlight";
 import ScrambleText from "./tech/ScrambleText";
 import { useFinePointer } from "./tech/hooks";
 import Image from "next/image";
@@ -54,8 +53,7 @@ const Footer = () => {
       onPointerLeave={onPointerLeave}
       className="relative bg-navy pt-14 min-[401px]:pt-16 pb-10 min-[401px]:pb-12 px-4 min-[401px]:px-6 overflow-hidden rounded-t-[3rem] -mt-10 z-40 shadow-[0_-30px_60px_rgba(0,0,0,0.3)]"
     >
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-      <GridSpotlight />
+      <div className="absolute inset-0 pointer-events-none" />
       <motion.div
         style={{ x: glowX, y: glowY }}
         className="absolute top-0 right-0 w-[40rem] h-[40rem] bg-neon/5 rounded-full blur-[150px] pointer-events-none"
@@ -81,8 +79,7 @@ const Footer = () => {
               <span className="text-neon"><ScrambleText text="innovate?" /></span>
             </h2>
             <p className="text-white/50 text-base min-[401px]:text-lg md:text-xl font-medium leading-relaxed">
-              Join the network of future IT professionals. Connect with us to
-              stay updated on hackathons, seminars, and exclusive opportunities.
+              Your next hackathon, seminar, or teammate could be one follow away. Join our community of future IT professionals.
             </p>
           </motion.div>
 

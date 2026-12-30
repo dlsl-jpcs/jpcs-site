@@ -4,9 +4,7 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import type { Program } from "@/data/programs";
-import GridSpotlight from "@/components/tech/GridSpotlight";
 import ScrambleText from "@/components/tech/ScrambleText";
-import Typewriter from "@/components/tech/Typewriter";
 import { useBorderBeam, useVelocityMarquee } from "@/components/tech/hooks";
 
 const fadeUp = {
@@ -83,7 +81,7 @@ function Ticker({ subjects }: { subjects: string[] }) {
             {subjects.map((subject) => (
               <span key={subject} className="inline-flex items-center gap-3 px-7">
                 <span className="text-neon text-[8px] leading-none">●</span>
-                <span className="font-mono text-xs text-white/35 tracking-[0.14em] uppercase">{subject}</span>
+                <span className="text-xs text-white/35 tracking-[0.14em] uppercase">{subject}</span>
                 <span className="text-white/15 text-xs font-light ml-1">|</span>
               </span>
             ))}
@@ -110,8 +108,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
         transition={{ duration: 0.6 }}
         className="relative min-h-screen flex flex-col justify-center bg-gradient-to-br from-navy to-charcoal pt-28 pb-16 md:py-20 overflow-hidden"
       >
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
-        <GridSpotlight />
+        <div className="absolute inset-0 pointer-events-none" />
         <div className="absolute -bottom-4 -right-8 text-[12rem] font-black text-white/[0.02] select-none pointer-events-none leading-none tracking-tighter" aria-hidden="true">
           {program.short}
         </div>
@@ -138,9 +135,8 @@ export default function ProgramDetail({ program }: { program: Program }) {
               <ScrambleText text={lastWord} />
             </span>
           </h1>
-          <p className="inline-flex gap-2 text-left font-mono text-xs min-[401px]:text-sm md:text-base text-white/60 mb-10 max-w-2xl leading-relaxed">
-            <span aria-hidden="true" className="text-neon">&gt;</span>
-            <Typewriter text={program.tagline} delay={600} speed={22} />
+          <p className="inline-flex gap-2 text-left text-xs min-[401px]:text-sm md:text-base text-white/60 mb-10 max-w-2xl leading-relaxed">
+            {program.tagline}
           </p>
           <div className="flex flex-wrap gap-3">
             {[
@@ -178,7 +174,6 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
       {/* ── Program Overview ── */}
       <section className="relative overflow-hidden bg-navy border-t-2 border-neon">
-        <GridSpotlight />
         <Ticker subjects={program.curriculum} />
 
         <div className="relative z-10 px-6 md:px-16 py-12 md:py-16 max-w-7xl mx-auto">
@@ -221,7 +216,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                 ].map((stat, i, arr) => (
                   <RevealItem key={stat.label} duration={0.4}>
                     <div className={`flex items-center justify-between px-5 md:px-8 py-4 md:py-6 ${i < arr.length - 1 ? "border-b border-white/10" : ""}`}>
-                      <span className="text-white/35 font-mono text-xs tracking-[0.2em] uppercase">
+                      <span className="text-white/35 text-xs tracking-[0.2em] uppercase">
                         {stat.label}
                       </span>
                       <span className="text-neon font-extrabold text-step-3">
@@ -251,7 +246,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
               </RevealItem>
               <RevealItem duration={0.5}>
                 <p className="text-navy/50 leading-relaxed text-sm md:text-base">
-                  A rigorous blend of theory and applied practice. Every course is engineered to build on the last, creating a foundation that scales from first principles to industry-grade systems.
+                  Theory you can use, practice that sticks. Each course builds on the last, taking you from first principles to real-world systems.
                 </p>
               </RevealItem>
             </div>
@@ -267,7 +262,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                         key={subject}
                         className={`group flex items-center px-3 md:px-6 py-3 md:py-4 gap-2 md:gap-4 transition-colors duration-200 hover:bg-neon/5 ${isLeftCol ? "border-r border-gray-200" : ""} ${!isLastRow ? "border-b border-gray-200" : ""}`}
                       >
-                        <span className="font-mono text-xs md:text-xs flex-shrink-0 text-navy/30 group-hover:text-neon group-hover:font-bold transition-colors duration-200">
+                        <span className="text-xs md:text-xs flex-shrink-0 text-navy/30 group-hover:text-neon group-hover:font-bold transition-colors duration-200">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="text-xs md:text-xs truncate text-navy/70 group-hover:text-navy transition-colors duration-200">
@@ -285,7 +280,6 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
       {/* ── Career Paths ── */}
       <section className="relative z-20 -mt-10 rounded-t-[3rem] overflow-hidden bg-navy min-h-screen flex flex-col justify-center py-16 md:py-0">
-        <GridSpotlight />
         <Reveal className="relative z-10 px-6 md:px-16 py-0 md:py-14 max-w-7xl mx-auto w-full">
 
           <RevealItem duration={0.6}>
@@ -307,7 +301,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                       onClick={() => setOpenCareer(isOpen ? null : i)}
                     >
                       <div className="flex items-center gap-4 md:gap-6 min-w-0">
-                        <span className={`font-mono text-xs w-6 flex-shrink-0 transition-colors duration-200 ${isOpen ? "text-neon" : "text-white/20"}`}>
+                        <span className={`text-xs w-6 flex-shrink-0 transition-colors duration-200 ${isOpen ? "text-neon" : "text-white/20"}`}>
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className={`font-bold text-sm md:text-base tracking-tight transition-colors duration-200 truncate ${isOpen ? "text-neon" : "text-white"}`}>
@@ -315,7 +309,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                         </span>
                       </div>
                       <div className="flex items-center gap-2 md:gap-3 flex-shrink-0 ml-3">
-                        <span className="hidden sm:inline-flex border border-neon/40 text-neon font-mono text-xs tracking-[0.15em] uppercase px-3 py-1 rounded-sm">
+                        <span className="hidden sm:inline-flex border border-neon/40 text-neon text-xs tracking-[0.15em] uppercase px-3 py-1 rounded-sm">
                           {career.tag}
                         </span>
                         <div className={`w-7 h-7 border rounded flex-shrink-0 transition-colors duration-200 ${isOpen ? "border-neon text-neon" : "border-white/20 text-white/30"}`}>
@@ -358,7 +352,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                               {career.subTags.map((sub) => (
                                 <span
                                   key={sub}
-                                  className="border border-white/15 text-white/40 text-xs font-mono tracking-wide uppercase px-3 py-1 rounded-sm"
+                                  className="border border-white/15 text-white/40 text-xs tracking-wide uppercase px-3 py-1 rounded-sm"
                                 >
                                   {sub}
                                 </span>
@@ -390,7 +384,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                 </span>
               </h2>
               <p className="text-navy/50 text-sm md:text-base leading-relaxed max-w-xs">
-                Four reasons this program stands apart — from how it&apos;s built to where it takes you.
+                Four reasons to choose it, from what you&apos;ll learn to where it can take you.
               </p>
             </div>
           </RevealItem>
@@ -400,7 +394,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
               {program.highlights.map((h, i) => (
                 <RevealItem key={h.title} duration={0.4}>
                   <div className="border-beam bg-white border-0 border-t-2 border-t-transparent rounded-2xl p-6 md:p-8 shadow-none transition-all duration-300 ease-in-out hover:border-t-neon hover:bg-gray-100 hover:shadow-xl">
-                    <p className="text-gray-400 font-mono text-xs mb-4">
+                    <p className="text-gray-400 text-xs mb-4">
                       — {String(i + 1).padStart(2, "0")}
                     </p>
                     <p className="text-navy font-extrabold text-lg md:text-xl tracking-tight mb-3">{h.title}</p>

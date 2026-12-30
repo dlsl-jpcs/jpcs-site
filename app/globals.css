@@ -275,3 +275,30 @@ h3:not(.font-mono) {
   font-weight: 700;
   letter-spacing: -0.04em;
 }
+
+/* Microinteractions: small, shared feedback. `scale` and `translate` don't clash with transform animations. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(main, footer, header) :where(button, a) svg {
+    transition: translate 0.2s ease, rotate 0.2s ease;
+  }
+  /* Arrows lean the way they point. */
+  :where(button, a):hover svg.lucide-arrow-right {
+    translate: 4px 0;
+  }
+  :where(button, a):hover svg.lucide-arrow-left {
+    translate: -4px 0;
+  }
+  /* Anything clickable gives a little when pressed. */
+  :where(button:not(:disabled), a[href]):active {
+    scale: 0.96;
+  }
+  /* The program panels are whole-screen slices; shrinking one looks broken. */
+  a.slant-panel:active {
+    scale: 1;
+  }
+}
+
+/* Form fields light up while you type in them. */
+:where(main) :where(input, textarea, select):focus-visible {
+  box-shadow: 0 0 0 3px rgb(196 255 71 / 0.35);
+}

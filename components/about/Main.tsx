@@ -1,4 +1,3 @@
-
 "use client";
 import { motion } from "framer-motion";
 import { ABOUT_INTRO } from "@/data/about";
@@ -7,46 +6,33 @@ import FloatingIcons from "./FloatingIcons";
 
 const Main = () => {
   return (
-    <section className="relative pt-16 min-[401px]:pt-20 md:pt-20 pb-0 lg:pb-12 px-4 min-[401px]:px-6 md:px-16 overflow-hidden z-10 rounded-t-[3rem] -mt-10">
- 
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto z-10">
-        <div className="grid lg:grid-cols-2 gap-8 min-[401px]:gap-10 lg:gap-20 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            {/* Hugs the headline so the icons sit around the words, not the whole column. */}
-            <div className="relative w-fit lg:mb-8">
-            <h2 className="relative z-10 pointer-events-none xl:pointer-events-auto text-step-4 font-extrabold text-navy leading-[1.05] tracking-tight">
-              Shaping the <br />
-              future of <br />
-              <span className="pointer-events-auto inline-block bg-neon text-navy px-4 min-[401px]:px-5 py-1.5 min-[401px]:py-2 mt-3 min-[401px]:mt-4 rounded-full shadow-lg transform -rotate-2">
-                <ScrambleText text="Technology" />
-              </span>
-            </h2>
-            <FloatingIcons />
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:pt-6 space-y-4 min-[401px]:space-y-6"
-          >
-            <p className="text-charcoal text-base min-[401px]:text-lg md:text-xl leading-relaxed font-semibold">
+    <section className="relative z-10 -mt-10 flex min-h-[100svh] items-center overflow-hidden rounded-t-[3rem] px-4 py-20 min-[401px]:px-6 md:px-16">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          {/* Larger than the shared section title: this headline fills its own screen. */}
+          <h2 className="text-[length:clamp(2.4rem,1rem+4.6vw,5.4rem)] font-extrabold leading-[1.08] tracking-tight text-navy">
+            Shaping the <br />
+            future of <br />
+            <span className="mt-4 inline-block -rotate-2 rounded-full bg-neon px-5 py-2 text-navy shadow-lg min-[401px]:px-7">
+              <ScrambleText text="Technology" />
+            </span>
+          </h2>
+          <div className="mt-8 max-w-xl space-y-5 md:mt-10">
+            <p className="text-lg font-semibold leading-relaxed text-charcoal md:text-2xl">
               {ABOUT_INTRO[0]}
             </p>
-            <p className="text-navy/60 text-sm min-[401px]:text-base md:text-lg leading-relaxed font-medium">
+            <p className="text-base font-medium leading-relaxed text-navy/60 md:text-xl">
               {ABOUT_INTRO[1]}
             </p>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
+
+        <FloatingIcons />
       </div>
     </section>
   );

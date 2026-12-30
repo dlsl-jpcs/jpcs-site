@@ -99,7 +99,7 @@ const Contact = () => {
       id="contact"
       className="relative py-14 min-[401px]:py-16 md:py-20 px-4 min-[401px]:px-6 md:px-16 overflow-hidden bg-white z-30 rounded-t-[3rem] -mt-10 shadow-[0_-20px_50px_rgba(0,0,0,0.05)]"
     >
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
       {/* Bottom corners, above the 40px the footer's rounded top overlaps; phones stack too tightly. */}
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 min-[401px]:gap-14 lg:gap-20 items-center">
@@ -118,8 +118,7 @@ const Contact = () => {
             </h2>
 
             <p className="text-charcoal/60 text-base min-[401px]:text-lg md:text-xl font-medium max-w-md mb-8 min-[401px]:mb-12 leading-relaxed">
-              Whether you have a partnership proposal, an event inquiry, or just
-              want to say hi, our inbox is always open.
+              Got a partnership in mind, a question about an event, or just want to say hi? Send it our way. We'd love to hear from you.
             </p>
 
             <div className="flex flex-col gap-5 min-[401px]:gap-6">

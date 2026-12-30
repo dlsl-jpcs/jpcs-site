@@ -8,7 +8,6 @@ import NavigateBeforeIcon from "@mui/icons-material/NavigateBefore";
 
 import DetailsModal from "@/components/DetailsModal";
 import EventDetails from "@/components/events/EventDetails";
-import GridSpotlight from "@/components/tech/GridSpotlight";
 import ScrambleText from "@/components/tech/ScrambleText";
 import {
   formatDayRange,
@@ -76,8 +75,7 @@ export default function CalendarView({ month, today }: { month: string; today: s
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-navy pb-36 text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-      <GridSpotlight />
+      <div className="pointer-events-none absolute inset-0" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 min-[401px]:px-6 md:px-16 md:pt-40">
         <Link
@@ -94,14 +92,14 @@ export default function CalendarView({ month, today }: { month: string; today: s
             <ScrambleText text="Activities" />
           </span>
         </h1>
-        <p className="mt-4 max-w-xl font-medium text-white/60">JPCS events, past and upcoming. Tap one for details.</p>
+        <p className="mt-4 max-w-xl font-medium text-white/60">Everything JPCS has planned, and everything we've done. Tap an event for details.</p>
 
         {/* Month bar */}
         <div className="mt-10 flex items-center gap-3">
           <Link href={`/calendar?month=${shiftMonth(month, -1)}`} scroll={false} aria-label="Previous month" className={navLink}>
             <NavigateBeforeIcon fontSize="small" />
           </Link>
-          <h2 aria-live="polite" className="min-w-[10.5rem] text-center font-mono text-base font-medium sm:text-lg">
+          <h2 aria-live="polite" className="min-w-[10.5rem] text-center text-base font-medium sm:text-lg">
             {formatMonth(month)}
           </h2>
           <Link href={`/calendar?month=${shiftMonth(month, 1)}`} scroll={false} aria-label="Next month" className={navLink}>
@@ -111,7 +109,7 @@ export default function CalendarView({ month, today }: { month: string; today: s
             <Link
               href="/calendar"
               scroll={false}
-              className="ml-1 rounded-full border border-white/10 px-3 py-1.5 font-mono text-xs text-white/70 transition-colors hover:border-neon/60 hover:text-neon"
+              className="ml-1 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/70 transition-colors hover:border-neon/60 hover:text-neon"
             >
               today
             </Link>
@@ -136,7 +134,7 @@ export default function CalendarView({ month, today }: { month: string; today: s
             <div className="mt-6 hidden overflow-hidden rounded-2xl border border-white/10 md:block" aria-busy={items === null}>
               <div className="grid grid-cols-7 border-b border-white/10 bg-white/[0.03]">
                 {WEEKDAYS.map((d) => (
-                  <div key={d} className="px-3 py-2 font-mono text-xs uppercase tracking-wider text-white/45">
+                  <div key={d} className="px-3 py-2 text-xs uppercase tracking-wider text-white/45">
                     {d}
                   </div>
                 ))}
@@ -154,7 +152,7 @@ export default function CalendarView({ month, today }: { month: string; today: s
                       }`}
                     >
                       <span
-                        className={`mb-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 font-mono text-xs ${
+                        className={`mb-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-xs ${
                           day === today ? "bg-neon font-bold text-navy" : inMonth ? "text-white/70" : "text-white/25"
                         }`}
                       >
@@ -172,7 +170,7 @@ export default function CalendarView({ month, today }: { month: string; today: s
                             <button
                               type="button"
                               onClick={() => setSelected({ day })}
-                              className="w-full rounded px-1.5 text-left font-mono text-xs text-white/55 hover:text-neon"
+                              className="w-full rounded px-1.5 text-left text-xs text-white/55 hover:text-neon"
                             >
                               +{extra} more
                             </button>
@@ -198,7 +196,7 @@ export default function CalendarView({ month, today }: { month: string; today: s
                 <ol className="space-y-5">
                   {agenda.map(({ day, list }) => (
                     <li key={day}>
-                      <p className={`mb-2 font-mono text-xs ${day === today ? "text-neon" : "text-white/50"}`}>
+                      <p className={`mb-2 text-xs ${day === today ? "text-neon" : "text-white/50"}`}>
                         {SHORT_DAY.format(new Date(`${day}T00:00:00Z`))}
                         {day === today && " · today"}
                       </p>
@@ -269,7 +267,7 @@ function AgendaRow({ item, day, onOpen }: { item: CalendarItem; day: string; onO
       className="flex w-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-left transition-colors hover:border-neon/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
     >
       <span className="font-bold leading-snug">{item.title}</span>
-      <span className="mt-0.5 font-mono text-xs text-white/50">
+      <span className="mt-0.5 text-xs text-white/50">
         {item.time}
         {multi && ` · day ${daysBetween(item.startDay, day) + 1} of ${daysBetween(item.startDay, item.endDay) + 1}`}
       </span>
@@ -292,7 +290,7 @@ function DayDetails({
   return (
     <DetailsModal onClose={onClose} labelledBy={titleId} closeLabel="Close day">
       <div className="p-6 pr-16 sm:p-8 sm:pr-20">
-        <h2 id={titleId} className="font-mono text-lg text-neon">
+        <h2 id={titleId} className="text-lg text-neon">
           {formatDayRange(day, day)}
         </h2>
         <ul className="mt-4 space-y-2">
