@@ -22,10 +22,15 @@ export default function PixelDivider({ from = "#0b132b", to = "#ffffff" }: { fro
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
     const width = canvas.clientWidth;
-    if (canvas.width !== width) canvas.width = width;
+    const ratio = window.devicePixelRatio || 1;
+    if (canvas.width !== Math.round(width * ratio)) {
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(CELL * ROWS * ratio);
+    }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
     // 0 while entering from below, 1 once it has climbed most of the screen.
     const progress = reduce ? 1 : Math.min(1, Math.max(0, (scrollYProgress.get() - 0.1) / 0.55));
-    context.clearRect(0, 0, width, canvas.height);
+    context.clearRect(0, 0, width, CELL * ROWS);
     context.fillStyle = from;
     for (let y = 0; y < ROWS; y++) {
       for (let x = 0; x * CELL < width; x++) {
@@ -46,6 +51,6 @@ export default function PixelDivider({ from = "#0b132b", to = "#ffffff" }: { fro
   });
 
   return (
-    <canvas ref={ref} aria-hidden="true" height={CELL * ROWS} className="block w-full" style={{ height: CELL * ROWS, background: to }} />
+    <canvas ref={ref} aria-hidden="true" className="block w-full" style={{ height: CELL * ROWS, background: `linear-gradient(${from} ${CELL}px, ${to} ${CELL}px)` }} />
   );
 }

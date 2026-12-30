@@ -302,7 +302,7 @@ export default function Officers() {
                   onClick={() => toggleAccordion(key)}
                   aria-expanded={isOpen}
                   aria-controls={`officers-${key.replace(/\s+/g, "-").toLowerCase()}`}
-                  className="w-full flex items-center justify-between p-5 min-[401px]:p-6 pb-2 text-left rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neon"
+                  className={`w-full flex items-center justify-between p-5 min-[401px]:p-6 text-left rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-neon ${isOpen ? "pb-2 min-[401px]:pb-2" : ""}`}
                 >
                   <span
                     className={`text-base min-[401px]:text-lg font-extrabold ${isOpen ? "text-neon" : "text-white"}`}

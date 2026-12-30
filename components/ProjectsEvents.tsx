@@ -30,7 +30,7 @@ export default function ProjectsEvents() {
   }, []);
 
   return (
-    <section id="projects" className="relative bg-white overflow-hidden pb-32 min-[401px]:pb-36">
+    <section id="projects" className="relative -mt-px bg-white overflow-hidden pb-32 min-[401px]:pb-36">
 
       <PixelDivider />
 
