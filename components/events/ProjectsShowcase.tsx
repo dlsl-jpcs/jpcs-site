@@ -1,12 +1,20 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import FlexCarousel from "@/components/reactbits/FlexCarousel";
 import type { Project } from "@/types/projects";
+import ProjectsSwipe from "./ProjectsSwipe";
 
 // Same-origin resized copies, so the carousel's textures aren't the full-size uploads.
 const resized = (src: string) => `/_next/image?url=${encodeURIComponent(src)}&w=1080&q=75`;
+
+const PHONE = "(max-width: 767px)";
+const subscribe = (change: () => void) => {
+  const media = window.matchMedia(PHONE);
+  media.addEventListener("change", change);
+  return () => media.removeEventListener("change", change);
+};
 
 /** FlexCarousel of project covers; picking the centred one opens its page. */
 export default function ProjectsShowcase({ projects }: { projects: Project[] }) {
@@ -24,6 +32,8 @@ export default function ProjectsShowcase({ projects }: { projects: Project[] }) 
     [projects],
   );
   const current = projects[active] ?? projects[0];
+  const phone = useSyncExternalStore(subscribe, () => window.matchMedia(PHONE).matches, () => false);
+  if (phone) return <ProjectsSwipe projects={projects} />;
 
   return (
     <div className="text-navy">
