@@ -60,9 +60,8 @@ const Footer = () => {
       />
 
       <div className="absolute bottom-[-5vw] left-0 w-full overflow-hidden flex justify-center pointer-events-none select-none z-0 opacity-[0.02]">
-        <h1 className="text-[24vw] min-[401px]:text-[19vw] font-black text-white whitespace-nowrap leading-none tracking-tighter">
-          JPCS DLSL
-        </h1>
+        {/* A watermark drawn by CSS: decoration, not a heading or readable text. */}
+        <div aria-hidden="true" className="text-[24vw] min-[401px]:text-[19vw] font-black text-white whitespace-nowrap leading-none tracking-tighter before:content-['JPCS_DLSL']" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -188,14 +187,14 @@ const Footer = () => {
         </div>
 
         <div className="relative pt-6 min-[401px]:pt-8 flex flex-col md:flex-row items-center justify-between gap-5 min-[401px]:gap-6">
-          <p className="text-white/40 font-bold text-sm tracking-wide">
+          <p className="text-white/60 font-bold text-sm tracking-wide">
             © {new Date().getFullYear()} Junior Philippine Computer Society. De
             La Salle Lipa.
           </p>
 
           <button
             onClick={scrollToTop}
-            className="group flex items-center gap-3 text-white/40 hover:text-neon font-bold text-sm transition-colors uppercase tracking-widest"
+            className="group flex items-center gap-3 text-white/60 hover:text-neon font-bold text-sm transition-colors uppercase tracking-widest"
           >
             Back to top
             <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:border-neon group-hover:bg-neon/10 transition-all">

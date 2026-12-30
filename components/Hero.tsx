@@ -21,12 +21,10 @@ interface UpcomingEvent {
   instagram: string;
 }
 
-export default function Hero() {
+export default function Hero({ initialEvents }: { initialEvents: UpcomingEvent[] | null }) {
   const [isMobile, setIsMobile] = useState(false);
   // null until the first response, so the empty message doesn't flash while loading.
-  const [upcomingEvents, setUpcomingEvents] = useState<UpcomingEvent[] | null>(
-    null,
-  );
+  const [upcomingEvents, setUpcomingEvents] = useState<UpcomingEvent[] | null>(initialEvents);
 
   // Background drifts slower than the content, and the content lifts away as the hero scrolls off.
   const sectionRef = useRef<HTMLElement>(null);
@@ -58,7 +56,7 @@ export default function Hero() {
         setUpcomingEvents(data.data ?? []);
       } catch (error) {
         console.error("Error fetching upcoming events:", error);
-        setUpcomingEvents([]);
+        setUpcomingEvents((previous) => previous ?? []);
       }
     };
 
@@ -85,8 +83,24 @@ export default function Hero() {
     video.addEventListener("pause", play);
     document.addEventListener("visibilitychange", play);
     window.addEventListener("pointerdown", play);
-    play();
+
+    // The video is fetched only after the page has loaded, so it never competes with first paint.
+    // Phones held upright get a narrower, far smaller cut; data-saver visitors keep the poster.
+    let timer = 0;
+    const load = () => {
+      const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+      if (saveData || video.getAttribute("src")) return;
+      video.src = window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches
+        ? "/hero/jpcs-loop-mobile.mp4"
+        : "/hero/jpcs-loop.mp4";
+      play();
+    };
+    const schedule = () => (timer = window.setTimeout(load, 200));
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
     return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", schedule);
       video.removeEventListener("pause", play);
       document.removeEventListener("visibilitychange", play);
       window.removeEventListener("pointerdown", play);
@@ -123,13 +137,12 @@ export default function Hero() {
         <video
           ref={videoRef}
           className="h-full w-full object-cover"
-          src="/hero/jpcs-loop.mp4"
           poster="/hero/jpcs-loop.jpg"
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           tabIndex={-1}
           disablePictureInPicture
           disableRemotePlayback
@@ -143,11 +156,8 @@ export default function Hero() {
         className="max-w-[95%] sm:max-w-[95%] md:max-w-6xl lg:max-w-7xl xl:max-w-8xl mx-auto px-3 min-[401px]:px-5 sm:px-6 relative z-10 w-full pt-20 min-[401px]:pt-24 lg:pt-14 pb-12 min-[401px]:pb-16"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 min-[401px]:gap-8 lg:gap-8 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex flex-col items-center text-center lg:items-start lg:text-left order-1 lg:order-1 ml-0 lg:ml-3"
+          <div
+            className="hero-rise flex flex-col items-center text-center lg:items-start lg:text-left order-1 lg:order-1 ml-0 lg:ml-3"
           >
             <h1 className="text-hero font-extrabold leading-[1.1] text-white tracking-tight mb-3 min-[401px]:mb-4">
               Junior Philippine
@@ -162,7 +172,7 @@ export default function Hero() {
             <p className="inline-flex gap-2 text-left text-xs min-[401px]:text-sm md:text-base text-white/60 max-w-md mt-3 min-[401px]:mt-2 leading-relaxed md:ml-6 lg:ml-2">
               Exploring limitless opportunities through innovation
             </p>
-          </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, x: 50 }}

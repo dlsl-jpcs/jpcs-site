@@ -13,11 +13,11 @@ import {
 
 // depth: px travelled over the scroll (negative moves against the page). spin: degrees turned.
 const ICONS = [
-  { name: "laptop", depth: 60, spin: 8, time: 6, className: "left-[18%] top-[26%] z-10 w-[62%]" },
-  { name: "bot-blue", depth: -130, spin: -14, time: 6.5, className: "right-0 top-0 z-20 w-[38%]" },
-  { name: "code", depth: 160, spin: 22, time: 5.5, className: "left-0 top-[2%] w-[34%]" },
-  { name: "invader", depth: -90, spin: 24, time: 7, className: "left-[2%] bottom-0 z-20 w-[31%]" },
-  { name: "chip", depth: 140, spin: -28, time: 5, className: "right-[3%] bottom-[2%] z-20 w-[33%]" },
+  { name: "laptop", pct: 0.62, depth: 60, spin: 8, time: 6, className: "left-[18%] top-[26%] z-10 w-[62%]" },
+  { name: "bot-blue", pct: 0.38, depth: -130, spin: -14, time: 6.5, className: "right-0 top-0 z-20 w-[38%]" },
+  { name: "code", pct: 0.34, depth: 160, spin: 22, time: 5.5, className: "left-0 top-[2%] w-[34%]" },
+  { name: "invader", pct: 0.31, depth: -90, spin: 24, time: 7, className: "left-[2%] bottom-0 z-20 w-[31%]" },
+  { name: "chip", pct: 0.33, depth: 140, spin: -28, time: 5, className: "right-[3%] bottom-[2%] z-20 w-[33%]" },
 ];
 
 type IconProps = (typeof ICONS)[number] & {
@@ -28,7 +28,7 @@ type IconProps = (typeof ICONS)[number] & {
 };
 
 // Each motion layer owns its own element, so scroll, idle float and hover never fight over one transform.
-function Icon({ name, depth, spin, time, className, index, progress, lean, reduce }: IconProps) {
+function Icon({ name, pct, depth, spin, time, className, index, progress, lean, reduce }: IconProps) {
   const y = useTransform(progress, [0, 1], reduce ? [0, 0] : [depth, -depth]);
   const rotate = useTransform(progress, [0, 1], reduce ? [0, 0] : [-spin, spin]);
   // Each piece swells as it passes the middle of the screen.
@@ -50,10 +50,12 @@ function Icon({ name, depth, spin, time, className, index, progress, lean, reduc
             <motion.div
               whileHover={reduce ? undefined : { scale: 1.15, rotate: 6 }}
               whileTap={reduce ? undefined : { scale: 0.9 }}
+              // whileTap would make this focusable, inside an aria-hidden block.
+              tabIndex={-1}
               transition={{ type: "spring", stiffness: 300, damping: 10 }}
               className="pointer-events-auto cursor-pointer drop-shadow-[0_18px_22px_rgba(11,19,43,0.18)]"
             >
-              <Image src={`/about/${name}.webp`} alt="" width={560} height={560} sizes="(min-width: 1024px) 384px, 62vw" draggable={false} className="h-auto w-full select-none" />
+              <Image src={`/about/${name}.webp`} alt="" width={560} height={560} sizes={`(min-width: 1024px) ${Math.round(550 * pct)}px, (min-width: 640px) ${Math.round(358 * pct)}px, ${Math.round(206 * pct)}px`} draggable={false} className="h-auto w-full select-none" />
             </motion.div>
           </motion.div>
         </motion.div>
