@@ -5,10 +5,9 @@ import "swiper/css";
 import ProjectsCarousel from "./events/ProjectsCarousel";
 import { Project } from "@/types/projects";
 import { motion } from "framer-motion";
-import CircuitTraces from "./tech/CircuitTraces";
 import GridSpotlight from "./tech/GridSpotlight";
 import ScrambleText from "./tech/ScrambleText";
-import SectionTag from "./tech/SectionTag";
+import GlitchTrail from "./tech/GlitchTrail";
 
 export default function ProjectsEvents() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -40,8 +39,8 @@ export default function ProjectsEvents() {
   return (
     // Bottom padding leaves room under the rail for the corner traces, clear of the cards.
     <section id="projects" className="relative bg-navy overflow-hidden pb-32 min-[401px]:pb-36">
-      <CircuitTraces tone="dark" corners={["bl", "br"]} />
       <GridSpotlight />
+      <GlitchTrail />
 
       {/* Heading block in normal flow, so the carousel below never overlaps it. Behind it, the
           white crescent: an ellipse-bottomed shape wider than the screen (the section clips it),
@@ -64,7 +63,6 @@ export default function ProjectsEvents() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mx-auto flex max-w-2xl flex-col items-center"
         >
-          <SectionTag label="// 04 — projects" />
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-navy tracking-tight mb-6">
             Our{" "}
             <span className="bg-neon px-5 py-2 rounded-full inline-block transform rotate-2">

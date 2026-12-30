@@ -1,9 +1,7 @@
 import Link from "next/link";
 import SubpageShell from "@/components/SubpageShell";
-import CircuitTraces from "@/components/tech/CircuitTraces";
 import GridSpotlight from "@/components/tech/GridSpotlight";
 import ScrambleText from "@/components/tech/ScrambleText";
-import SectionTag from "@/components/tech/SectionTag";
 
 const primary =
   "inline-flex items-center rounded-full bg-neon px-6 py-3 text-sm font-extrabold text-navy transition-colors hover:bg-neon-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon";
@@ -12,13 +10,11 @@ const secondary =
 
 /** Full-page notice for a missing page or a crash, in the same shell as the rest of the site. */
 export default function ErrorScreen({
-  tag,
   lead,
   highlight,
   message,
   children,
 }: {
-  tag: string;
   lead: string;
   highlight: string;
   message: string;
@@ -30,10 +26,8 @@ export default function ErrorScreen({
       <section className="relative flex min-h-screen items-center overflow-hidden bg-navy pb-32 pt-28 text-white">
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:4rem_4rem]" />
         <GridSpotlight />
-        <CircuitTraces tone="dark" corners={["tr", "bl"]} className="hidden lg:block" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 min-[401px]:px-6 md:px-16">
-          <SectionTag label={tag} tone="dark" />
           <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">
             {lead}
             <br />

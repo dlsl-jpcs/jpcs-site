@@ -3,7 +3,6 @@ import React, { useRef } from "react";
 import { motion, useSpring } from "framer-motion";
 import GridSpotlight from "./tech/GridSpotlight";
 import ScrambleText from "./tech/ScrambleText";
-import SectionTag from "./tech/SectionTag";
 import { useFinePointer } from "./tech/hooks";
 import Image from "next/image";
 import Link from "next/link";
@@ -77,7 +76,6 @@ const Footer = () => {
             transition={{ duration: 0.6 }}
             className="max-w-2xl"
           >
-            <SectionTag label="$ ./join --jpcs" tone="dark" />
             <h2 className="text-4xl min-[401px]:text-5xl md:text-7xl lg:text-[5.5rem] font-extrabold text-white tracking-tight leading-[1.05] mb-4 min-[401px]:mb-6">
               Ready to <br />
               <span className="text-neon"><ScrambleText text="innovate?" /></span>

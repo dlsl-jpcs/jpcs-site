@@ -19,6 +19,9 @@ export function useModalA11y(
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Smooth scrolling watches <html>, so the lock has to be there too.
+    const originalRootOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
 
     const container = containerRef.current;
     const initial =
@@ -59,6 +62,7 @@ export function useModalA11y(
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = originalOverflow;
+      document.documentElement.style.overflow = originalRootOverflow;
       previouslyFocused?.focus?.({ preventScroll: true });
     };
   }, [active, containerRef]);

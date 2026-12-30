@@ -8,7 +8,6 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <ErrorScreen
-      tag="// error 404 — route not found"
       lead="Page not"
       highlight="found"
       message="That link doesn't lead anywhere. It may have moved, or the address was mistyped."

@@ -2,9 +2,7 @@
 import { motion } from "framer-motion";
 import { FormEvent, useState } from "react";
 import { CONTACT_INFO } from "@/data/about";
-import CircuitTraces from "./tech/CircuitTraces";
 import ScrambleText from "./tech/ScrambleText";
-import SectionTag from "./tech/SectionTag";
 
 const ADDRESS = CONTACT_INFO.address;
 const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -103,7 +101,6 @@ const Contact = () => {
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
       {/* Bottom corners, above the 40px the footer's rounded top overlaps; phones stack too tightly. */}
-      <CircuitTraces tone="light" corners={["bl", "br"]} className="hidden lg:block" />
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 min-[401px]:gap-14 lg:gap-20 items-center">
           <motion.div
@@ -112,7 +109,6 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <SectionTag label="// 06 — contact" />
             <h2 className="text-5xl min-[401px]:text-5xl md:text-6xl lg:text-[4.5rem] font-extrabold text-navy tracking-tight leading-[1.05] mb-4 min-[401px]:mb-6">
               Let&apos;s build <br />
               something <br />

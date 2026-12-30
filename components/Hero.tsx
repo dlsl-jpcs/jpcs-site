@@ -1,8 +1,12 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import Events from "./events/Events";
-import DotField from "./DotField";
 import Typewriter from "./tech/Typewriter";
 
 interface UpcomingEvent {
@@ -21,16 +25,30 @@ interface UpcomingEvent {
 export default function Hero() {
   const [isMobile, setIsMobile] = useState(false);
   // null until the first response, so the empty message doesn't flash while loading.
-  const [upcomingEvents, setUpcomingEvents] = useState<UpcomingEvent[] | null>(null);
+  const [upcomingEvents, setUpcomingEvents] = useState<UpcomingEvent[] | null>(
+    null,
+  );
 
   // Background drifts slower than the content, and the content lifts away as the hero scrolls off.
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
   // Flat ranges for reduced motion; the styles stay bound so server and client markup match.
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "30%"]);
+  const bgY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    ["0%", reduce ? "0%" : "30%"],
+  );
   const contentY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -80]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, reduce ? 1 : 0]);
+  const contentOpacity = useTransform(
+    scrollYProgress,
+    [0, 0.85],
+    [1, reduce ? 1 : 0],
+  );
 
   useEffect(() => {
     const fetchUpcomingEvents = async () => {
@@ -55,6 +73,27 @@ export default function Hero() {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  // Background video never stays paused: browsers can block autoplay or suspend it in a hidden tab.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    // React doesn't reliably set the muted attribute, and autoplay requires it.
+    video.muted = true;
+    const play = () => {
+      if (!document.hidden) video.play().catch(() => {});
+    };
+    // A blocked autoplay (e.g. phone battery saver) starts on the first touch or click.
+    video.addEventListener("pause", play);
+    document.addEventListener("visibilitychange", play);
+    window.addEventListener("pointerdown", play);
+    play();
+    return () => {
+      video.removeEventListener("pause", play);
+      document.removeEventListener("visibilitychange", play);
+      window.removeEventListener("pointerdown", play);
+    };
+  }, []);
+
   const events = [
     ...(upcomingEvents ?? []).map((event) => ({
       org: event.org,
@@ -76,31 +115,29 @@ export default function Hero() {
       id="home"
       className="relative min-h-screen w-full bg-navy flex items-center justify-center overflow-hidden z-0"
     >
-      {/* DotField background layer */}
-      <motion.div className="absolute inset-0 z-0 pointer-events-none" style={{ y: bgY }}>
-        <DotField
-          dotRadius={1.5}
-          dotSpacing={12}
-          bulgeStrength={67}
-          glowRadius={160}
-          sparkle
-          waveAmplitude={3}
-          cursorRadius={450}
-          cursorForce={1}
-          bulgeOnly
-          gradientFrom="#0200c7"
-          gradientTo="#4ae609"
-          glowColor="transparent"
+      {/* Video background: 1:23–2:28 of the org video, pre-cut so it loops natively. */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute inset-0 z-0 pointer-events-none select-none"
+        style={{ y: bgY }}
+      >
+        <video
+          ref={videoRef}
+          className="h-full w-full object-cover"
+          src="/hero/jpcs-loop.mp4"
+          poster="/hero/jpcs-loop.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          tabIndex={-1}
+          disablePictureInPicture
+          disableRemotePlayback
         />
+        {/* Flat shade so the text stays readable over bright frames. */}
+        <div className="absolute inset-0 bg-black/40" />
       </motion.div>
-
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none">
-        {/* Slow scanline sweeping down the grid, like a CRT refresh. */}
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-neon/[0.06] to-transparent animate-scanline motion-reduce:hidden" />
-      </div>
-
-      <div className="absolute top-1/4 -left-32 w-[36rem] h-[36rem] bg-[radial-gradient(circle,rgba(196,255,71,0.1),transparent_65%)] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[48rem] h-[48rem] bg-[radial-gradient(circle,rgba(59,130,246,0.1),transparent_65%)] pointer-events-none" />
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
@@ -124,8 +161,14 @@ export default function Hero() {
             </h1>
 
             <p className="inline-flex gap-2 text-left font-mono text-xs min-[401px]:text-sm md:text-base text-white/60 max-w-md mt-3 min-[401px]:mt-2 leading-relaxed md:ml-6 lg:ml-2">
-              <span aria-hidden="true" className="text-neon">&gt;</span>
-              <Typewriter text="Exploring limitless opportunities through innovation" delay={900} speed={32} />
+              <span aria-hidden="true" className="text-neon">
+                &gt;
+              </span>
+              <Typewriter
+                text="Exploring limitless opportunities through innovation"
+                delay={900}
+                speed={32}
+              />
             </p>
           </motion.div>
 
@@ -135,7 +178,11 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
             className="flex items-center justify-center order-2 lg:order-2 w-full"
           >
-            <Events events={events} isMobile={isMobile} loading={upcomingEvents === null} />
+            <Events
+              events={events}
+              isMobile={isMobile}
+              loading={upcomingEvents === null}
+            />
           </motion.div>
         </div>
       </motion.div>

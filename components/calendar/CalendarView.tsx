@@ -8,10 +8,8 @@ import NavigateBeforeIcon from "@mui/icons-material/NavigateBefore";
 
 import DetailsModal from "@/components/DetailsModal";
 import EventDetails from "@/components/events/EventDetails";
-import CircuitTraces from "@/components/tech/CircuitTraces";
 import GridSpotlight from "@/components/tech/GridSpotlight";
 import ScrambleText from "@/components/tech/ScrambleText";
-import SectionTag from "@/components/tech/SectionTag";
 import {
   formatDayRange,
   formatMonth,
@@ -80,7 +78,6 @@ export default function CalendarView({ month, today }: { month: string; today: s
     <section className="relative min-h-screen overflow-hidden bg-navy pb-36 text-white">
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:4rem_4rem]" />
       <GridSpotlight />
-      <CircuitTraces tone="dark" corners={["tr", "bl"]} className="hidden lg:block" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 min-[401px]:px-6 md:px-16 md:pt-40">
         <Link
@@ -91,7 +88,6 @@ export default function CalendarView({ month, today }: { month: string; today: s
           <span>Back to home</span>
         </Link>
 
-        <SectionTag label="// calendar" tone="dark" />
         <h1 className="text-4xl font-extrabold leading-tight tracking-tight min-[401px]:text-5xl md:text-6xl">
           Calendar of{" "}
           <span className="inline-block -rotate-2 rounded-full bg-neon px-4 py-1 text-navy">

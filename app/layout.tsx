@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
+import SmoothScroll from "@/components/SmoothScroll";
 import ChatWidget from "@/components/chat/ChatWidget";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -28,13 +29,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <body
         className={`${plusJakarta.variable} ${jetbrainsMono.variable} font-sans antialiased bg-charcoal text-white overflow-x-hidden`}
       >
         <MotionProvider>
           {children}
           <ChatWidget />
+          <SmoothScroll />
         </MotionProvider>
       </body>
     </html>

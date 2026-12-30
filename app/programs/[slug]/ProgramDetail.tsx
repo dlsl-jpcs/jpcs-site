@@ -4,10 +4,8 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import type { Program } from "@/data/programs";
-import CircuitTraces from "@/components/tech/CircuitTraces";
 import GridSpotlight from "@/components/tech/GridSpotlight";
 import ScrambleText from "@/components/tech/ScrambleText";
-import SectionTag from "@/components/tech/SectionTag";
 import Typewriter from "@/components/tech/Typewriter";
 import { useBorderBeam, useVelocityMarquee } from "@/components/tech/hooks";
 
@@ -76,7 +74,7 @@ function RevealItem({
 function Ticker({ subjects }: { subjects: string[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
-  const { x, skew } = useVelocityMarquee(-5, inView);
+  const { x, skew } = useVelocityMarquee(-0.8, inView);
   return (
     <div ref={ref} className="bg-[#070b12] border-y border-white/[0.07] py-2.5 overflow-hidden" aria-hidden="true">
       <motion.div className="flex w-max items-center whitespace-nowrap" style={{ x, skewX: skew }}>
@@ -114,7 +112,6 @@ export default function ProgramDetail({ program }: { program: Program }) {
       >
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
         <GridSpotlight />
-        <CircuitTraces tone="dark" corners={["tr", "bl"]} className="hidden lg:block" />
         <div className="absolute -bottom-4 -right-8 text-[12rem] font-black text-white/[0.02] select-none pointer-events-none leading-none tracking-tighter" aria-hidden="true">
           {program.short}
         </div>
@@ -129,10 +126,12 @@ export default function ProgramDetail({ program }: { program: Program }) {
             <span>Back to Degree Programs</span>
           </Link>
 
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+          <div>
           <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-neon/10 border border-neon/20 text-neon font-extrabold text-sm tracking-widest uppercase mb-6">
             {program.short}
           </span>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold leading-[1.05] tracking-tight mb-5">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-5xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight mb-5">
             <span className="text-white">{leadingWords}</span>
             <br />
             <span className="inline-block bg-neon text-navy px-4 md:px-6 py-1.5 md:py-2 mt-3 md:mt-4 rounded-full shadow-[0_0_40px_rgba(196,255,71,0.25)] -rotate-2 text-[0.8em]">
@@ -158,22 +157,32 @@ export default function ProgramDetail({ program }: { program: Program }) {
               </div>
             ))}
           </div>
+          </div>
+
+          {/* The browser's own controls. Starts muted, since autoplay with sound is blocked. */}
+          <video
+            src={`/programs/${program.slug}-full.mp4`}
+            poster={`/programs/${program.slug}-poster.webp`}
+            aria-label={`${program.title} program video`}
+            className="aspect-video w-full rounded-[1.5rem] border border-white/10 bg-black shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)]"
+            controls
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+          </div>
         </div>
       </motion.section>
 
       {/* ── Program Overview ── */}
       <section className="relative overflow-hidden bg-navy border-t-2 border-neon">
         <GridSpotlight />
-        <CircuitTraces tone="dark" corners={["br"]} className="hidden lg:block" />
         <Ticker subjects={program.curriculum} />
 
         <div className="relative z-10 px-6 md:px-16 py-14 md:py-24 max-w-7xl mx-auto">
           <Reveal>
-            <RevealItem duration={0.45}>
-              <div className="mb-4 md:mb-6">
-                <SectionTag label="// 01 — program overview" tone="dark" />
-              </div>
-            </RevealItem>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-start">
               {/* Left */}
@@ -229,13 +238,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
       {/* ── Core Curriculum ── */}
       <section className="relative z-10 -mt-10 rounded-t-[3rem] bg-off-white min-h-screen flex flex-col justify-center py-16 md:py-0 md:h-screen overflow-hidden">
-        <CircuitTraces tone="light" corners={["br"]} className="hidden lg:block" />
         <Reveal className="relative z-10 px-6 md:px-16 py-0 md:py-14 max-w-7xl mx-auto w-full">
-          <RevealItem duration={0.45}>
-            <div className="mb-4">
-              <SectionTag label="// 02 — core curriculum" />
-            </div>
-          </RevealItem>
 
           <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-8 lg:gap-16 items-start">
             <div>
@@ -283,13 +286,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
       {/* ── Career Paths ── */}
       <section className="relative z-20 -mt-10 rounded-t-[3rem] overflow-hidden bg-navy min-h-screen flex flex-col justify-center py-16 md:py-0">
         <GridSpotlight />
-        <CircuitTraces tone="dark" corners={["tr"]} className="hidden lg:block" />
         <Reveal className="relative z-10 px-6 md:px-16 py-0 md:py-14 max-w-7xl mx-auto w-full">
-          <RevealItem duration={0.45}>
-            <div className="mb-4">
-              <SectionTag label="// 03 — career paths" tone="dark" />
-            </div>
-          </RevealItem>
 
           <RevealItem duration={0.6}>
             <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-8">
@@ -382,11 +379,6 @@ export default function ProgramDetail({ program }: { program: Program }) {
       {/* ── Why Choose ── */}
       <section className="relative z-30 -mt-10 rounded-t-[3rem] bg-off-white min-h-screen md:h-[calc(100vh+2.5rem)] flex flex-col justify-center overflow-hidden py-16 md:py-0 pb-20 md:pb-14">
         <Reveal className="px-6 md:px-16 py-0 md:py-14 max-w-7xl mx-auto w-full">
-          <RevealItem duration={0.45}>
-            <div className="mb-4">
-              <SectionTag label={`// 04 — why ${program.short.toLowerCase()}`} />
-            </div>
-          </RevealItem>
 
           <RevealItem duration={0.6}>
             <div className="flex flex-col lg:flex-row lg:items-end gap-4 lg:gap-12 mb-10 md:mb-12">

@@ -10,7 +10,6 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
 
   return (
     <ErrorScreen
-      tag="// error 500 — something broke"
       lead="Something went"
       highlight="wrong"
       message="This page hit an unexpected error. Trying again often fixes it; if it keeps happening, let the officers know."
