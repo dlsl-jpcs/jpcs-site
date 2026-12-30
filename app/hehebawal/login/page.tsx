@@ -49,7 +49,7 @@ export default function AdminLogin() {
   };
 
   const fieldClass =
-    "block w-full h-12 rounded-control border border-zinc-300 bg-white px-3.5 text-[15px] text-navy placeholder:text-zinc-400 transition-colors hover:border-zinc-400 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
+    "block w-full h-12 rounded-control border border-zinc-300 bg-white px-3.5 text-base text-navy placeholder:text-zinc-400 transition-colors hover:border-zinc-400 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
   return (
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-navy px-4 py-10">
@@ -66,7 +66,7 @@ export default function AdminLogin() {
           <h1 className="mt-5 text-[1.75rem] leading-tight font-extrabold tracking-tight text-white">
             Sign in to JPCS Admin
           </h1>
-          <p className="mt-1.5 text-[15px] text-white/60">Manage events, projects and messages.</p>
+          <p className="mt-1.5 text-base text-white/60">Manage events, projects and messages.</p>
         </div>
 
         <form onSubmit={handleLogin} className="rounded-panel bg-white p-6 text-navy shadow-2xl sm:p-7">
@@ -119,7 +119,7 @@ export default function AdminLogin() {
             type="submit"
             disabled={busy}
             aria-busy={busy || undefined}
-            className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-control bg-neon text-[15px] font-extrabold text-navy transition-colors hover:bg-neon-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-70"
+            className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-control bg-neon text-base font-extrabold text-navy transition-colors hover:bg-neon-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-70"
           >
             {busy && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}
             {redirecting ? "Opening dashboard…" : signingIn ? "Signing in…" : "Sign in"}

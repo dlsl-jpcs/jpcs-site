@@ -41,7 +41,7 @@ const MissionVision = () => {
                 <div className="relative overflow-hidden rounded-[inherit] p-6 min-[401px]:p-8 md:p-14">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-neon/10 rounded-full blur-[80px] pointer-events-none" />
     
-                <h3 className="text-3xl min-[401px]:text-4xl md:text-5xl font-extrabold text-white mb-6 min-[401px]:mb-8 tracking-tight">
+                <h3 className="text-step-3 font-extrabold text-white mb-6 min-[401px]:mb-8 tracking-tight">
                   Our <span className="text-neon">Mission</span>
                 </h3>
     
@@ -81,7 +81,7 @@ const MissionVision = () => {
                 className="w-full block! p-0!"
               >
                 <div className="relative overflow-hidden rounded-[inherit] p-6 min-[401px]:p-8 md:p-14">
-                <h3 className="text-3xl min-[401px]:text-4xl md:text-5xl font-extrabold text-white mb-8 min-[401px]:mb-10 tracking-tight">
+                <h3 className="text-step-3 font-extrabold text-white mb-8 min-[401px]:mb-10 tracking-tight">
                   Our <span className="text-neon">Vision</span>
                 </h3>
     

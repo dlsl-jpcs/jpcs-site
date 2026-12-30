@@ -63,7 +63,7 @@ export default function ProjectsEvents() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mx-auto flex max-w-2xl flex-col items-center"
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-navy tracking-tight mb-6">
+          <h2 className="text-step-4 font-extrabold text-navy tracking-tight mb-6">
             Our{" "}
             <span className="bg-neon px-5 py-2 rounded-full inline-block transform rotate-2">
               <ScrambleText text="Projects" />

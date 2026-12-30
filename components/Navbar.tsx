@@ -246,7 +246,7 @@ const Navbar = () => {
                   e.preventDefault();
                   scrollToSection(item.link);
                 }}
-                className={`relative px-7 py-1 rounded-full transition-colors duration-300 text-[15px] focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                className={`relative px-7 py-1 rounded-full transition-colors duration-300 text-base focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   navTheme === "light"
                     ? `focus-visible:outline-navy ${pillIndex === idx ? "text-navy" : "text-navy/60"}`
                     : `focus-visible:outline-neon ${pillIndex === idx ? "text-neon" : "text-white/70"}`
@@ -274,7 +274,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => scrollToSection("#contact")}
-              className={`px-9 py-3 rounded-full font-extrabold text-[15px] tracking-wide transition-all duration-500 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon ${
+              className={`px-9 py-3 rounded-full font-extrabold text-base tracking-wide transition-all duration-500 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neon ${
                 navTheme === "light"
                   ? "bg-navy text-white hover:bg-navy-light shadow-[0_15px_30px_-10px_rgba(11,19,43,0.4)]"
                   : "bg-neon text-navy hover:bg-neon-hover shadow-[0_15px_30px_-10px_rgba(196,255,71,0.3)]"

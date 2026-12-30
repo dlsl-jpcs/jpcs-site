@@ -122,7 +122,7 @@ export default function Officers() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-5xl min-[401px]:text-5xl md:text-6xl lg:text-[4.5rem] font-extrabold text-white tracking-tight leading-tight">
+            <h2 className="text-step-4 font-extrabold text-white tracking-tight leading-tight">
               The <span className="text-neon inline-block"><ScrambleText text="Officers" /></span>
             </h2>
             <p className="mt-3 min-[401px]:mt-4 text-white/50 text-base min-[401px]:text-lg max-w-md font-medium">

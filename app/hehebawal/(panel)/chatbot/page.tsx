@@ -265,7 +265,7 @@ export default function ChatbotManagement() {
                     <p className="truncate font-bold text-navy">
                       {faq.question}
                       {!faq.active && (
-                        <span className="ml-2 rounded-full bg-zinc-100 px-2 py-0.5 align-middle text-[11px] font-semibold text-zinc-500">Hidden</span>
+                        <span className="ml-2 rounded-full bg-zinc-100 px-2 py-0.5 align-middle text-xs font-semibold text-zinc-500">Hidden</span>
                       )}
                     </p>
                     <p className="line-clamp-2 text-sm text-zinc-600">{faq.answer}</p>
@@ -333,7 +333,7 @@ export default function ChatbotManagement() {
                 <li key={q.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 sm:px-5">
                   <div className="min-w-0">
                     <p className="break-words font-semibold text-navy">{q.question}</p>
-                    <p className="text-[13px] text-zinc-500">
+                    <p className="text-xs text-zinc-500">
                       {askedAt.format(new Date(q.created_at))} · {q.unanswered ? "Couldn't answer" : `Answered by ${SOURCE_LABEL[q.source]}`}
                     </p>
                   </div>

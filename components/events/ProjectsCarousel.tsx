@@ -147,15 +147,15 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     sizes="(max-width: 640px) 82vw, (max-width: 1024px) 48vw, 32vw"
                   />
-                  <span className="absolute left-3 top-3 rounded-md bg-navy/90 px-2 py-0.5 font-mono text-[11px] font-medium text-neon">
+                  <span className="absolute left-3 top-3 rounded-md bg-navy/90 px-2 py-0.5 font-mono text-xs font-medium text-neon">
                     #{pad(index + 1)}
                   </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  {project.date && <p className="mb-2 font-mono text-[11px] text-white/45 sm:text-xs">{project.date}</p>}
+                  {project.date && <p className="mb-2 font-mono text-xs text-white/45 sm:text-xs">{project.date}</p>}
                   <h3 className="mb-2 line-clamp-2 text-lg font-bold leading-snug sm:text-xl">{project.name}</h3>
-                  <p className="mb-5 line-clamp-3 text-[13px] font-medium leading-relaxed text-[#9CA3AF] sm:text-sm">
+                  <p className="mb-5 line-clamp-3 text-xs font-medium leading-relaxed text-[#9CA3AF] sm:text-sm">
                     {project.description}
                   </p>
 

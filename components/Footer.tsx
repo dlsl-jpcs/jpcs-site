@@ -76,7 +76,7 @@ const Footer = () => {
             transition={{ duration: 0.6 }}
             className="max-w-2xl"
           >
-            <h2 className="text-4xl min-[401px]:text-5xl md:text-7xl lg:text-[5.5rem] font-extrabold text-white tracking-tight leading-[1.05] mb-4 min-[401px]:mb-6">
+            <h2 className="text-step-5 font-extrabold text-white tracking-tight leading-[1.05] mb-4 min-[401px]:mb-6">
               Ready to <br />
               <span className="text-neon"><ScrambleText text="innovate?" /></span>
             </h2>

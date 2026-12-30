@@ -77,7 +77,7 @@ export default function OfficerCard({
       <span aria-hidden="true" className={`${bracket} right-5 bottom-5 border-r-2 border-b-2 translate-x-1 translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0`} />
 
       <div className="absolute top-4 min-[401px]:top-5 right-4 min-[401px]:right-5 z-10">
-        <span className="inline-block px-3 min-[401px]:px-4 py-1 min-[401px]:py-1.5 text-[10px] min-[401px]:text-[11px] font-extrabold tracking-widest text-navy bg-neon rounded-full shadow-lg transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 transition-all duration-300">
+        <span className="inline-block px-3 min-[401px]:px-4 py-1 min-[401px]:py-1.5 text-xs min-[401px]:text-xs font-extrabold tracking-widest text-navy bg-neon rounded-full shadow-lg transform translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 transition-all duration-300">
           {year} {course}
         </span>
       </div>

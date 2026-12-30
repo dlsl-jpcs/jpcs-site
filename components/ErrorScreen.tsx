@@ -28,7 +28,7 @@ export default function ErrorScreen({
         <GridSpotlight />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 min-[401px]:px-6 md:px-16">
-          <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl lg:text-8xl">
+          <h1 className="text-step-5 font-extrabold leading-[1.05] tracking-tight">
             {lead}
             <br />
             <span className="mt-3 inline-block -rotate-2 rounded-full bg-neon px-5 py-1.5 text-[0.8em] text-navy shadow-[0_0_40px_rgba(196,255,71,0.25)] md:mt-4 md:px-7 md:py-2">

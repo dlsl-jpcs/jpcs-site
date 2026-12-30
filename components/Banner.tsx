@@ -24,7 +24,7 @@ const Banner: React.FC = () => {
         <motion.div className="flex w-max" style={{ x: left.x, skewX: left.skew }}>
           {[...Array(8)].map((_, i) => (
             <div key={i} className="flex whitespace-nowrap items-center">
-              <span className="px-4 min-[401px]:px-6 text-[11px] min-[401px]:text-sm md:text-lg font-bold text-dark-green tracking-widest uppercase">
+              <span className="px-4 min-[401px]:px-6 text-xs min-[401px]:text-sm md:text-lg font-bold text-dark-green tracking-widest uppercase">
                 {text1}
               </span>
               <span className="font-mono font-bold text-dark-green/35 text-xs min-[401px]:text-sm md:text-base">
@@ -40,7 +40,7 @@ const Banner: React.FC = () => {
         <motion.div className="flex w-max" style={{ x: right.x, skewX: right.skew }}>
           {[...Array(12)].map((_, i) => (
             <div key={i} className="flex whitespace-nowrap items-center">
-              <span className="px-4 min-[401px]:px-6 text-[11px] min-[401px]:text-sm md:text-lg font-bold text-background tracking-widest uppercase">
+              <span className="px-4 min-[401px]:px-6 text-xs min-[401px]:text-sm md:text-lg font-bold text-background tracking-widest uppercase">
                 {text2}
               </span>
             </div>

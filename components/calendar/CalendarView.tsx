@@ -88,7 +88,7 @@ export default function CalendarView({ month, today }: { month: string; today: s
           <span>Back to home</span>
         </Link>
 
-        <h1 className="text-4xl font-extrabold leading-tight tracking-tight min-[401px]:text-5xl md:text-6xl">
+        <h1 className="text-step-4 font-extrabold leading-tight tracking-tight">
           Calendar of{" "}
           <span className="inline-block -rotate-2 rounded-full bg-neon px-4 py-1 text-navy">
             <ScrambleText text="Activities" />
@@ -136,7 +136,7 @@ export default function CalendarView({ month, today }: { month: string; today: s
             <div className="mt-6 hidden overflow-hidden rounded-2xl border border-white/10 md:block" aria-busy={items === null}>
               <div className="grid grid-cols-7 border-b border-white/10 bg-white/[0.03]">
                 {WEEKDAYS.map((d) => (
-                  <div key={d} className="px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-white/45">
+                  <div key={d} className="px-3 py-2 font-mono text-xs uppercase tracking-wider text-white/45">
                     {d}
                   </div>
                 ))}
@@ -172,7 +172,7 @@ export default function CalendarView({ month, today }: { month: string; today: s
                             <button
                               type="button"
                               onClick={() => setSelected({ day })}
-                              className="w-full rounded px-1.5 text-left font-mono text-[11px] text-white/55 hover:text-neon"
+                              className="w-full rounded px-1.5 text-left font-mono text-xs text-white/55 hover:text-neon"
                             >
                               +{extra} more
                             </button>
@@ -250,7 +250,7 @@ function Chip({ item, day, onOpen }: { item: CalendarItem; day: string; onOpen: 
       type="button"
       onClick={onOpen}
       title={item.title}
-      className="block w-full truncate rounded bg-neon px-1.5 py-0.5 text-left text-[11px] font-bold leading-snug text-navy transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-neon"
+      className="block w-full truncate rounded bg-neon px-1.5 py-0.5 text-left text-xs font-bold leading-snug text-navy transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-neon"
     >
       {continued ? `↳ ${item.title}` : item.title}
     </button>
@@ -269,7 +269,7 @@ function AgendaRow({ item, day, onOpen }: { item: CalendarItem; day: string; onO
       className="flex w-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-left transition-colors hover:border-neon/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neon"
     >
       <span className="font-bold leading-snug">{item.title}</span>
-      <span className="mt-0.5 font-mono text-[11px] text-white/50">
+      <span className="mt-0.5 font-mono text-xs text-white/50">
         {item.time}
         {multi && ` · day ${daysBetween(item.startDay, day) + 1} of ${daysBetween(item.startDay, item.endDay) + 1}`}
       </span>

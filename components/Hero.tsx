@@ -150,12 +150,12 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col items-center text-center lg:items-start lg:text-left order-1 lg:order-1 ml-0 lg:ml-3"
           >
-            <h1 className="text-4xl min-[401px]:text-4xl sm:text-5xl md:text-6xl lg:text-[3.5rem] xl:text-[4rem] font-extrabold leading-[1.1] text-white tracking-tight mb-3 min-[401px]:mb-4">
+            <h1 className="text-hero font-extrabold leading-[1.1] text-white tracking-tight mb-3 min-[401px]:mb-4">
               Junior Philippine
               <br />
               Computer Society
               <br />
-              <span className="inline-block bg-neon text-navy px-3 min-[401px]:px-4 sm:px-6 py-1.5 min-[401px]:py-2 mt-3 min-[401px]:mt-4 sm:mt-5 rounded-full shadow-[0_0_40px_rgba(196,255,71,0.25)] transform -rotate-2 text-xl min-[401px]:text-3xl sm:text-5xl md:text-6xl">
+              <span className="inline-block bg-neon text-navy px-3 min-[401px]:px-4 sm:px-6 py-1.5 min-[401px]:py-2 mt-3 min-[401px]:mt-4 sm:mt-5 rounded-full shadow-[0_0_40px_rgba(196,255,71,0.25)] transform -rotate-2">
                 De La Salle Lipa
               </span>
             </h1>

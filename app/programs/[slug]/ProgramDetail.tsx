@@ -83,7 +83,7 @@ function Ticker({ subjects }: { subjects: string[] }) {
             {subjects.map((subject) => (
               <span key={subject} className="inline-flex items-center gap-3 px-7">
                 <span className="text-neon text-[8px] leading-none">●</span>
-                <span className="font-mono text-[13px] text-white/35 tracking-[0.14em] uppercase">{subject}</span>
+                <span className="font-mono text-xs text-white/35 tracking-[0.14em] uppercase">{subject}</span>
                 <span className="text-white/15 text-xs font-light ml-1">|</span>
               </span>
             ))}
@@ -131,7 +131,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
           <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-neon/10 border border-neon/20 text-neon font-extrabold text-sm tracking-widest uppercase mb-6">
             {program.short}
           </span>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-5xl xl:text-7xl font-extrabold leading-[1.05] tracking-tight mb-5">
+          <h1 className="text-hero font-extrabold leading-[1.05] tracking-tight mb-5">
             <span className="text-white">{leadingWords}</span>
             <br />
             <span className="inline-block bg-neon text-navy px-4 md:px-6 py-1.5 md:py-2 mt-3 md:mt-4 rounded-full shadow-[0_0_40px_rgba(196,255,71,0.25)] -rotate-2 text-[0.8em]">
@@ -188,7 +188,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
               {/* Left */}
               <div>
                 <RevealItem duration={0.6}>
-                  <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-8">
+                  <h2 className="text-step-4 font-extrabold leading-[1.05] tracking-tight mb-8">
                     <span className="text-white">About the</span>
                     <br />
                     <span className="text-neon"><ScrambleText text="Program" /></span>
@@ -221,10 +221,10 @@ export default function ProgramDetail({ program }: { program: Program }) {
                 ].map((stat, i, arr) => (
                   <RevealItem key={stat.label} duration={0.4}>
                     <div className={`flex items-center justify-between px-5 md:px-8 py-4 md:py-6 ${i < arr.length - 1 ? "border-b border-white/10" : ""}`}>
-                      <span className="text-white/35 font-mono text-[10px] tracking-[0.2em] uppercase">
+                      <span className="text-white/35 font-mono text-xs tracking-[0.2em] uppercase">
                         {stat.label}
                       </span>
-                      <span className="text-neon font-extrabold text-2xl md:text-4xl">
+                      <span className="text-neon font-extrabold text-step-3">
                         {stat.value}
                       </span>
                     </div>
@@ -243,7 +243,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
           <div className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-8 lg:gap-16 items-start">
             <div>
               <RevealItem duration={0.6}>
-                <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight text-navy mb-6 md:mb-8">
+                <h2 className="text-step-4 font-extrabold leading-[1.05] tracking-tight text-navy mb-6 md:mb-8">
                   <span>What You</span>
                   <br />
                   <span className="bg-neon text-navy px-4 md:px-5 py-2 rounded-full inline-block transform -rotate-2 mt-2"><ScrambleText text="Study" /></span>
@@ -267,10 +267,10 @@ export default function ProgramDetail({ program }: { program: Program }) {
                         key={subject}
                         className={`group flex items-center px-3 md:px-6 py-3 md:py-4 gap-2 md:gap-4 transition-colors duration-200 hover:bg-neon/5 ${isLeftCol ? "border-r border-gray-200" : ""} ${!isLastRow ? "border-b border-gray-200" : ""}`}
                       >
-                        <span className="font-mono text-[10px] md:text-xs flex-shrink-0 text-navy/30 group-hover:text-neon group-hover:font-bold transition-colors duration-200">
+                        <span className="font-mono text-xs md:text-xs flex-shrink-0 text-navy/30 group-hover:text-neon group-hover:font-bold transition-colors duration-200">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="text-[10px] md:text-xs truncate text-navy/70 group-hover:text-navy transition-colors duration-200">
+                        <span className="text-xs md:text-xs truncate text-navy/70 group-hover:text-navy transition-colors duration-200">
                           {subject}
                         </span>
                       </div>
@@ -289,7 +289,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
         <Reveal className="relative z-10 px-6 md:px-16 py-0 md:py-14 max-w-7xl mx-auto w-full">
 
           <RevealItem duration={0.6}>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-8">
+            <h2 className="text-step-4 font-extrabold leading-[1.05] tracking-tight mb-8">
               <span className="text-white">Where You&apos;ll</span>
               <br />
               <span className="text-neon"><ScrambleText text="Go" /></span>
@@ -315,7 +315,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                         </span>
                       </div>
                       <div className="flex items-center gap-2 md:gap-3 flex-shrink-0 ml-3">
-                        <span className="hidden sm:inline-flex border border-neon/40 text-neon font-mono text-[10px] tracking-[0.15em] uppercase px-3 py-1 rounded-sm">
+                        <span className="hidden sm:inline-flex border border-neon/40 text-neon font-mono text-xs tracking-[0.15em] uppercase px-3 py-1 rounded-sm">
                           {career.tag}
                         </span>
                         <div className={`w-7 h-7 border rounded flex-shrink-0 transition-colors duration-200 ${isOpen ? "border-neon text-neon" : "border-white/20 text-white/30"}`}>
@@ -358,7 +358,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                               {career.subTags.map((sub) => (
                                 <span
                                   key={sub}
-                                  className="border border-white/15 text-white/40 text-[10px] font-mono tracking-wide uppercase px-3 py-1 rounded-sm"
+                                  className="border border-white/15 text-white/40 text-xs font-mono tracking-wide uppercase px-3 py-1 rounded-sm"
                                 >
                                   {sub}
                                 </span>
@@ -382,7 +382,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
           <RevealItem duration={0.6}>
             <div className="flex flex-col lg:flex-row lg:items-end gap-4 lg:gap-12 mb-10 md:mb-12">
-              <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight text-navy shrink-0">
+              <h2 className="text-step-4 font-extrabold leading-[1.05] tracking-tight text-navy shrink-0">
                 <span>The Case For</span>
                 <br />
                 <span className="bg-neon text-navy px-4 md:px-5 py-2 rounded-full inline-block transform -rotate-2 mt-3">

@@ -46,7 +46,7 @@ export default function ScrollProgressBar() {
       <span
         ref={readoutRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-1.5 left-0 z-50 hidden lg:block rounded-sm bg-navy/80 px-1.5 py-0.5 font-mono text-[10px] font-medium text-neon opacity-0 transition-opacity duration-300 backdrop-blur-sm"
+        className="pointer-events-none fixed top-1.5 left-0 z-50 hidden lg:block rounded-sm bg-navy/80 px-1.5 py-0.5 font-mono text-xs font-medium text-neon opacity-0 transition-opacity duration-300 backdrop-blur-sm"
       />
     </>
   );

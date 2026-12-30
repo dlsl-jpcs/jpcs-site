@@ -21,10 +21,10 @@ const Main = () => {
           >
             {/* Hugs the headline so the icons sit around the words, not the whole column. */}
             <div className="relative w-fit lg:mb-8">
-            <h2 className="relative z-10 pointer-events-none xl:pointer-events-auto text-5xl min-[401px]:text-5xl md:text-6xl lg:text-[4.5rem] font-extrabold text-navy leading-[1.05] tracking-tight">
+            <h2 className="relative z-10 pointer-events-none xl:pointer-events-auto text-step-4 font-extrabold text-navy leading-[1.05] tracking-tight">
               Shaping the <br />
               future of <br />
-              <span className="pointer-events-auto inline-block bg-neon text-navy px-4 min-[401px]:px-5 py-1.5 min-[401px]:py-2 mt-3 min-[401px]:mt-4 rounded-full shadow-lg transform -rotate-2 text-lg min-[401px]:text-5xl md:text-7xl">
+              <span className="pointer-events-auto inline-block bg-neon text-navy px-4 min-[401px]:px-5 py-1.5 min-[401px]:py-2 mt-3 min-[401px]:mt-4 rounded-full shadow-lg transform -rotate-2">
                 <ScrambleText text="Technology" />
               </span>
             </h2>

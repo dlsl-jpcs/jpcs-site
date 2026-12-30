@@ -35,7 +35,7 @@ const ProgramsUnder = () => {
           transition={{ duration: 0.6 }}
           className="flex shrink-0 flex-col justify-center px-4 py-16 md:px-8 lg:w-[29%] lg:py-0 lg:pl-12 lg:pr-0 xl:w-[calc(max(3rem,(100%-80rem)/2)+23rem)] xl:pl-[max(3rem,calc((100%-80rem)/2))]"
         >
-          <h2 className="text-4xl md:text-5xl xl:text-6xl font-extrabold text-navy tracking-tight mb-6 leading-tight">
+          <h2 className="text-step-4 font-extrabold text-navy tracking-tight mb-6 leading-tight">
             Degree{" "}
             <span className="bg-neon px-5 py-2 rounded-full inline-block transform -rotate-2">
               <ScrambleText text="Programs" />
