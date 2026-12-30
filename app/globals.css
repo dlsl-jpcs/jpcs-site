@@ -302,3 +302,15 @@ h3:not(.font-mono) {
 :where(main) :where(input, textarea, select):focus-visible {
   box-shadow: 0 0 0 3px rgb(196 255 71 / 0.35);
 }
+
+/* Hero entrance that moves without hiding, so the headline paints immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 0.8s ease-out both;
+  }
+}
+@keyframes hero-rise {
+  from {
+    translate: 0 30px;
+  }
+}
